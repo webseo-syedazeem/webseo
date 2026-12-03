@@ -39,3 +39,21 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+
+
+
+
+
+
+# Temporary browser profiles
+.phase8-browser-profile*/
+.phase8-edge-profile*/
+
+# Temporary files
+/tmp/
+*.log
+
+# Environment variables
+.env*
+!.env.example

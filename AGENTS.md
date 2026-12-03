@@ -7,3 +7,18 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## WebSEO Project Rules
+
+- Treat the files in `design-references/` as the visual source of truth. New pages must preserve their charcoal, orange, and white design language.
+- Reuse semantic tokens from `app/globals.css` and primitives from `components/ui/`. Do not duplicate button, container, heading, or card styling in page files.
+- Build sections with `.theme-dark` or `.theme-light` so semantic colors adapt consistently. Use raw palette values only when a semantic token cannot express the requirement.
+- Keep pages as Server Components by default. Add `"use client"` only at the smallest boundary that needs state, effects, event handlers, or browser APIs.
+- Use semantic HTML, logical heading order, keyboard-accessible interactions, visible focus states, descriptive alternative text, and reduced-motion-safe animation.
+- Use `next/image` for suitable website imagery. Never use a complete reference screenshot as a page background or production asset.
+- Prioritize responsive layouts, Core Web Vitals, crawlable content, useful metadata, and minimal client JavaScript.
+- Use rem-based design values wherever practical and follow the documented type, spacing, radius, shadow, and breakpoint scales in `DESIGN-SYSTEM.md`.
+- Do not invent business statistics, testimonials, client names, addresses, phone numbers, email addresses, or project results. Use supplied content or clearly marked placeholders.
+- Do not add dependencies unless an existing platform capability cannot meet the requirement and the dependency is approved.
+- Do not scan `node_modules`, `.next`, generated output, or unrelated directories. Read only files relevant to the active task.
+- Keep implementation changes scoped to the requested phase. Do not create future pages, navigation, header, or footer work early.

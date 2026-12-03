@@ -1,0 +1,165 @@
+.section {
+  padding-block: 2.5rem;
+  background: var(--ink-50);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(18rem, 1.45fr) minmax(0, 3.55fr);
+  align-items: center;
+  gap: 2rem;
+}
+
+.intro {
+  max-width: 23rem;
+}
+
+.eyebrow {
+  margin-bottom: 0.375rem;
+  color: var(--brand-600);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.heading {
+  display: grid;
+  color: var(--ink-950);
+  font-size: clamp(1.75rem, 2vw, 2rem);
+  line-height: 1.04;
+}
+
+.heading span {
+  white-space: nowrap;
+}
+
+.features {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 0;
+  list-style: none;
+}
+
+.feature {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.75rem;
+  padding-inline: 1.125rem;
+}
+
+.feature:first-child {
+  padding-left: 0;
+}
+
+.feature:last-child {
+  padding-right: 0;
+}
+
+.feature:not(:last-child)::after {
+  position: absolute;
+  top: 12.5%;
+  right: 0;
+  width: 0.0625rem;
+  height: 75%;
+  background: var(--ink-200);
+  content: "";
+}
+
+.icon {
+  width: 2.125rem;
+  height: 2.125rem;
+  flex: none;
+  color: var(--brand-500);
+}
+
+.featureCopy {
+  min-width: 0;
+}
+
+.featureTitle {
+  color: var(--ink-950);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.featureDescription {
+  display: grid;
+  margin-top: 0.3125rem;
+  color: var(--ink-700);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 63.999rem) {
+  .section {
+    padding-block: 3.5rem;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .intro {
+    max-width: 34rem;
+  }
+
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+
+  .feature,
+  .feature:first-child,
+  .feature:last-child {
+    padding-inline: 1.5rem;
+  }
+
+  .feature:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .feature:nth-child(even) {
+    padding-right: 0;
+  }
+
+  .feature:not(:last-child)::after {
+    display: none;
+  }
+
+  .feature:nth-child(odd)::after {
+    display: block;
+  }
+}
+
+@media (max-width: 47.999rem) {
+  .heading span {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 29.999rem) {
+  .features {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .feature,
+  .feature:first-child,
+  .feature:last-child,
+  .feature:nth-child(odd),
+  .feature:nth-child(even) {
+    padding-inline: 0;
+  }
+
+  .feature:nth-child(odd)::after {
+    display: none;
+  }
+}
