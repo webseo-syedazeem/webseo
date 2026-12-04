@@ -4,4 +4,20 @@ export const contactConfig = {
     href: "tel:+442079460958",
     isVerified: false,
   },
+  email: {
+    display: null,
+    href: null,
+    isVerified: false,
+  },
+  location: {
+    display: null,
+    isVerified: false,
+  },
+  social: {
+    facebook: null,
+    instagram: null,
+    linkedin: null,
+    x: null,
+    youtube: null,
+  },
 } as const;

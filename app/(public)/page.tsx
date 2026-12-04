@@ -1,4 +1,5 @@
 import { FeaturedProjectsSection } from "@/components/home/featured-projects-section";
+import { FinalCtaSection } from "@/components/home/final-cta-section";
 import { GlobalTrustSection } from "@/components/home/global-trust-section";
 import { Hero } from "@/components/home/hero";
 import { IndustriesSection } from "@/components/home/industries-section";
@@ -16,6 +17,7 @@ export default function Home() {
       <WhyChooseSection />
       <GlobalTrustSection />
       <ProcessSection />
+      <FinalCtaSection />
     </main>
   );
 }
