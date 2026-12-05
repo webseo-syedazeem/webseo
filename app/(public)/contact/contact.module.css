@@ -1,0 +1,131 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(18rem, 1fr);
+  align-items: start;
+  gap: var(--space-6);
+}
+
+.formCard {
+  position: relative;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--white);
+  box-shadow: var(--shadow-md);
+  scroll-margin-top: 6rem;
+}
+
+.anchor {
+  position: absolute;
+  top: -6rem;
+}
+
+.eyebrow {
+  margin-bottom: var(--space-2);
+  color: var(--brand-500);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin-bottom: var(--space-6);
+  font-size: var(--fs-heading-sm);
+  line-height: var(--lh-tight);
+}
+
+.infoCard {
+  position: sticky;
+  top: 6rem;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 113, 8, 0.28), transparent 16rem),
+    var(--ink-900);
+  box-shadow: var(--shadow-dark);
+}
+
+.infoHeading {
+  font-size: var(--fs-3xl);
+}
+
+.infoList {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-6) 0 var(--space-8);
+  padding: 0;
+  list-style: none;
+}
+
+.infoList li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  color: var(--ink-100);
+  font-size: var(--fs-md);
+  line-height: var(--lh-normal);
+}
+
+.infoList svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  color: var(--brand-500);
+}
+
+.infoList a:hover {
+  color: var(--brand-400);
+}
+
+.stepsHeading {
+  border-top: 0.0625rem solid var(--border);
+  padding-top: var(--space-6);
+  font-size: var(--fs-xl);
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: var(--space-3);
+  color: var(--ink-300);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+}
+
+.steps strong {
+  display: block;
+  color: var(--white);
+  font-size: var(--fs-md);
+}
+
+.stepNumber {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--brand-500);
+  color: var(--white);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+}
+
+@media (max-width: 63.999rem) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .infoCard {
+    position: static;
+  }
+}

@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WebSEO Website
 
-## Getting Started
+Company website and admin dashboard built with Next.js 16 (App Router, Cache Components) and MongoDB.
 
-First, run the development server:
+## Setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Copy `.env.example` to `.env.local` and fill in the values.
+2. Install dependencies: `npm install`
+3. Start the dev server: `npm run dev`, then open http://localhost:3000
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+On Vercel, add the same variables under **Settings → Environment Variables** and redeploy.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Purpose |
+| --- | --- |
+| `MONGODB_URI`, `MONGODB_DB` | Database for blog posts, page SEO, settings, leads and media |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Login for the dashboard at `/admin` |
+| `SESSION_SECRET` | Random string (32+ characters) that signs the login cookie |
+| `NEXT_PUBLIC_SITE_URL` | Optional. Public URL used for canonical links and the sitemap |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Pages
 
-## Learn More
+| Route | Content source |
+| --- | --- |
+| `/` | `components/home`, `config/home.ts` |
+| `/services`, `/services/[slug]` | `config/services.ts` (6 services) |
+| `/solutions`, `/industries`, `/industries/[slug]` | `config/industries.ts` (6 industries) |
+| `/portfolio` | `config/projects.ts` |
+| `/blog`, `/blog/[slug]` | Dashboard → Blog Posts |
+| `/about`, `/contact` | Page files; contact form saves leads to MongoDB |
+| `/sitemap.xml`, `/robots.txt` | Generated automatically |
 
-To learn more about Next.js, take a look at the following resources:
+To add a service or industry, add an entry to its config file. The menu, footer, sitemap and SEO list update automatically.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Dashboard (`/admin`)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Dashboard:** post, lead and SEO overview.
+- **Blog Posts:** Markdown editor with preview, cover image upload, scheduling, and an SEO panel (focus keyword, meta fields, Google preview and score).
+- **Media Library:** upload images (stored in MongoDB, served from `/media/<id>`).
+- **Pages SEO:** title, description, keywords, social image, canonical and noindex for every page.
+- **Site Settings:** default SEO, Google/Bing verification, phone, email, address and social links shown on the site.
+- **Leads:** contact form submissions with status tracking.
 
-## Deploy on Vercel
+Changes in the dashboard go live immediately. The public pages are cached and refreshed on save.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Design system
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See `DESIGN-SYSTEM.md`. Colours, fonts, font sizes and spacing are tokens in `app/globals.css`.

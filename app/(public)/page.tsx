@@ -6,10 +6,27 @@ import { IndustriesSection } from "@/components/home/industries-section";
 import { ProcessSection } from "@/components/home/process-section";
 import { ServicesSection } from "@/components/home/services-section";
 import { WhyChooseSection } from "@/components/home/why-choose-section";
+import { JsonLd, organizationJsonLd } from "@/components/sections/json-ld";
+import { buildMetadata } from "@/lib/data/seo";
+import { getSiteSettings, socialPlatforms } from "@/lib/data/settings";
 
-export default function Home() {
+export function generateMetadata() {
+  return buildMetadata({ path: "/" });
+}
+
+export default async function Home() {
+  const settings = await getSiteSettings();
+
   return (
     <main>
+      <JsonLd
+        data={organizationJsonLd({
+          description: settings.defaultDescription,
+          email: settings.email,
+          phone: settings.phone,
+          sameAs: socialPlatforms.map((platform) => settings.social[platform]).filter(Boolean),
+        })}
+      />
       <Hero />
       <ServicesSection />
       <IndustriesSection />

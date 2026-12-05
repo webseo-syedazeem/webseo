@@ -1,0 +1,699 @@
+/* ------------------------------------------------------------------
+ * Section shell + heading row (shared by every inner page)
+ * ------------------------------------------------------------------ */
+.section {
+  padding-block: var(--section-pad-y);
+}
+
+.sectionDark {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 113, 8, 0.05), transparent 28rem),
+    linear-gradient(180deg, var(--ink-900), var(--ink-950));
+}
+
+.sectionLight {
+  background: var(--white);
+}
+
+.sectionMuted {
+  background: var(--ink-50);
+}
+
+.headerRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.95fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  margin-bottom: var(--section-gap);
+}
+
+.headerRowSplit .headerDescription {
+  position: relative;
+  padding-left: clamp(1.5rem, 3vw, 3rem);
+}
+
+.headerRowSplit .headerDescription::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 0.0625rem;
+  height: 3.5rem;
+  background: var(--border-strong);
+  content: "";
+  transform: translateY(-50%);
+}
+
+.headerStacked {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 44rem;
+  margin-bottom: var(--section-gap);
+}
+
+.headerCentered {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  margin-bottom: var(--space-2);
+  color: var(--brand-500);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.heading {
+  max-width: 34rem;
+  font-size: var(--fs-heading-sm);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+}
+
+.headerCentered .heading {
+  margin-inline: auto;
+}
+
+.headerDescription {
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+}
+
+.headerAction {
+  justify-self: end;
+}
+
+/* ------------------------------------------------------------------
+ * Offerings grid — "What we offer" icon tiles
+ * ------------------------------------------------------------------ */
+.offerGrid {
+  display: grid;
+  margin: 0;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  padding: 0;
+  list-style: none;
+}
+
+.offerItem {
+  display: flex;
+  min-height: 4.25rem;
+  align-items: center;
+  gap: var(--space-3);
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color var(--duration-base) ease,
+    transform var(--duration-base) ease;
+}
+
+.offerItem:hover {
+  border-color: rgba(255, 113, 8, 0.5);
+  transform: translateY(-0.125rem);
+}
+
+.offerIcon {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  color: var(--brand-500);
+}
+
+.offerTitle {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+}
+
+.offerNote {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+}
+
+/* ------------------------------------------------------------------
+ * Feature cards — industry modules, benefits, values
+ * ------------------------------------------------------------------ */
+.featureGrid {
+  display: grid;
+  margin: 0;
+  grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+  gap: var(--grid-gap);
+  padding: 0;
+  list-style: none;
+}
+
+.featureCard {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--card-pad);
+  background: var(--surface-raised);
+  transition: border-color var(--duration-base) ease;
+}
+
+.sectionLight .featureCard {
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.featureCard:hover {
+  border-color: rgba(255, 113, 8, 0.5);
+}
+
+.featureIconShell {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: rgba(255, 113, 8, 0.12);
+  color: var(--brand-500);
+}
+
+.featureIconShell svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.featureTitle {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+}
+
+.featureDescription {
+  color: var(--muted);
+  font-size: var(--fs-md);
+  line-height: var(--lh-normal);
+}
+
+/* ------------------------------------------------------------------
+ * Pricing plans
+ * ------------------------------------------------------------------ */
+.pricingGrid {
+  display: grid;
+  margin: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(20, 30, 37, 0.2)), var(--ink-900);
+}
+
+.planFeatured {
+  border-color: var(--brand-500);
+  box-shadow:
+    0 0 0 0.0625rem rgba(255, 113, 8, 0.25),
+    0 0 2.5rem rgba(255, 113, 8, 0.18);
+}
+
+.planBadge {
+  position: absolute;
+  top: 0;
+  right: var(--space-6);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-3);
+  background: var(--brand-500);
+  color: var(--white);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-bold);
+  transform: translateY(-50%);
+}
+
+.planHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.planIcon {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--brand-500);
+}
+
+.planName {
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-bold);
+}
+
+.planDescription {
+  min-height: 3rem;
+  margin-top: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 0.0625rem solid var(--border);
+  color: var(--ink-200);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+}
+
+.planFeatures {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.planFeatures li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--ink-100);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+}
+
+.planCheck {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  color: var(--brand-500);
+}
+
+.planAction {
+  width: 100%;
+  margin-top: auto;
+}
+
+/* ------------------------------------------------------------------
+ * Technologies strip
+ * ------------------------------------------------------------------ */
+.techLayout {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.9fr) minmax(0, 4fr);
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.techHeading {
+  position: relative;
+  font-size: var(--fs-heading-sm);
+  line-height: var(--lh-tight);
+}
+
+.techHeading::after {
+  display: block;
+  width: 2.75rem;
+  height: 0.1875rem;
+  margin-top: var(--space-3);
+  border-radius: 1rem;
+  background: var(--brand-500);
+  content: "";
+}
+
+.techList {
+  display: grid;
+  margin: 0;
+  grid-template-columns: repeat(var(--columns, 8), minmax(0, 1fr));
+  padding: 0;
+  list-style: none;
+}
+
+.techItem {
+  display: grid;
+  min-height: 4.5rem;
+  place-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-left: 0.0625rem solid var(--border);
+  color: var(--foreground);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  text-align: center;
+}
+
+.techMark {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 113, 8, 0.1);
+  color: var(--brand-600);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-heavy);
+}
+
+/* ------------------------------------------------------------------
+ * Service showcase cards (services overview)
+ * ------------------------------------------------------------------ */
+.showcaseGrid {
+  display: grid;
+  margin: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.showcaseCard {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 13.5rem;
+  height: 100%;
+  overflow: hidden;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 0.0625rem solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  background:
+    radial-gradient(circle at 100% 100%, rgba(255, 113, 8, 0.32), transparent 15rem),
+    linear-gradient(140deg, var(--ink-800), var(--ink-950));
+  color: var(--white);
+  box-shadow: var(--shadow-dark);
+  transition:
+    border-color var(--duration-base) ease,
+    transform var(--duration-base) ease;
+}
+
+.showcaseCard:hover {
+  border-color: rgba(255, 113, 8, 0.6);
+  transform: translateY(-0.1875rem);
+}
+
+.showcaseIcon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--brand-500);
+  color: var(--white);
+}
+
+.showcaseIcon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.showcaseWatermark {
+  position: absolute;
+  z-index: -1;
+  right: -1.5rem;
+  bottom: -1.5rem;
+  width: 10rem;
+  height: 10rem;
+  color: rgba(255, 113, 8, 0.16);
+}
+
+.showcaseTitle {
+  display: grid;
+  max-width: 14rem;
+  margin-top: var(--space-4);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+}
+
+.showcaseDescription {
+  max-width: 17rem;
+  margin-top: var(--space-2);
+  color: var(--ink-200);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+}
+
+.learnMore {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-4);
+  color: var(--brand-500);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+}
+
+.learnMore svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform var(--duration-fast) ease;
+}
+
+.showcaseCard:hover .learnMore svg,
+.projectRow:hover .learnMore svg {
+  transform: translateX(0.1875rem);
+}
+
+/* ------------------------------------------------------------------
+ * Horizontal project cards (service pages, portfolio)
+ * ------------------------------------------------------------------ */
+.projectGrid {
+  display: grid;
+  margin: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.projectRow {
+  display: grid;
+  height: 100%;
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  border: 0.0625rem solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-xl);
+  background: var(--ink-900);
+  color: var(--white);
+  box-shadow: var(--shadow-dark);
+  transition: border-color var(--duration-base) ease;
+}
+
+.projectRow:hover {
+  border-color: rgba(255, 113, 8, 0.6);
+}
+
+.projectImage {
+  position: relative;
+  min-height: 8.5rem;
+}
+
+.projectImage img {
+  object-fit: cover;
+}
+
+.projectMeta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-4);
+}
+
+.projectMetaIcon {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-bottom: var(--space-1);
+  color: var(--brand-500);
+}
+
+.projectCategory {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+}
+
+.projectNote {
+  color: var(--ink-300);
+  font-size: var(--fs-xs);
+}
+
+/* ------------------------------------------------------------------
+ * Two-column text + media block
+ * ------------------------------------------------------------------ */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.splitMedia {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.splitMedia img {
+  object-fit: cover;
+}
+
+.splitCopy {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.splitCopy p {
+  color: var(--muted);
+  font-size: var(--fs-base);
+  line-height: var(--lh-relaxed);
+}
+
+.checkList {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checkList li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+}
+
+.chipList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-3);
+  background: var(--surface-raised);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+}
+
+/* ------------------------------------------------------------------
+ * Responsive
+ * ------------------------------------------------------------------ */
+@media (max-width: 79.999rem) {
+  .offerGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .techList {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: var(--space-2);
+  }
+}
+
+@media (max-width: 63.999rem) {
+  .headerRow,
+  .techLayout,
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .headerRowSplit .headerDescription {
+    padding-left: 0;
+  }
+
+  .headerRowSplit .headerDescription::before {
+    display: none;
+  }
+
+  .headerAction {
+    justify-self: start;
+  }
+
+  .offerGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .featureGrid,
+  .showcaseGrid,
+  .projectGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pricingGrid {
+    grid-template-columns: 1fr;
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 47.999rem) {
+  .offerGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .featureGrid,
+  .showcaseGrid,
+  .projectGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .techList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 29.999rem) {
+  .offerGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .offerItem:hover,
+  .showcaseCard:hover {
+    transform: none;
+  }
+}
+
+.linkCard {
+  height: 100%;
+  color: inherit;
+}
+
+.linkCard .learnMore {
+  padding-top: var(--space-2);
+}
+
+.linkCard:hover .learnMore svg {
+  transform: translateX(0.1875rem);
+}
+
+.cardMeta {
+  color: var(--brand-600);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+:global(.theme-dark) .cardMeta {
+  color: var(--brand-400);
+}

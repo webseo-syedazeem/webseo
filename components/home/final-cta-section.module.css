@@ -87,7 +87,7 @@
 
 .heading {
   color: var(--white);
-  font-size: clamp(1.75rem, 2.25vw, 2.125rem);
+  font-size: var(--fs-cta);
   line-height: 1.05;
 }
 
@@ -95,7 +95,7 @@
   max-width: 38rem;
   margin-top: 0.5rem;
   color: var(--ink-200);
-  font-size: 0.875rem;
+  font-size: var(--fs-md);
   line-height: 1.5;
 }
 
@@ -194,5 +194,34 @@
 
   .button:hover svg {
     transform: none;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+.secondaryButton {
+  border-color: rgba(255, 255, 255, 0.6);
+  color: var(--white);
+}
+
+.secondaryButton:hover {
+  border-color: var(--white);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+}
+
+@media (max-width: 47.999rem) {
+  .actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .actions > * {
+    flex: 1 1 100%;
   }
 }

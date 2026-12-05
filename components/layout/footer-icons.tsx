@@ -1,6 +1,6 @@
 import type { SVGProps } from "react";
 
-import type { FooterSocialPlatform } from "@/config/footer";
+import type { SocialPlatform as FooterSocialPlatform } from "@/lib/data/settings";
 
 type SocialIconProps = SVGProps<SVGSVGElement> & {
   platform: FooterSocialPlatform;

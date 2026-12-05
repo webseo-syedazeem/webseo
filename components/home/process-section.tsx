@@ -1,10 +1,24 @@
+import type { CSSProperties } from "react";
+
 import { Container } from "@/components/ui";
-import { processSteps } from "@/config/process";
+import { processSteps, type ProcessStep as ProcessStepData } from "@/config/process";
 
 import styles from "./process-section.module.css";
 import { ProcessStep } from "./process-step";
 
-export function ProcessSection() {
+type ProcessSectionProps = {
+  eyebrow?: string;
+  heading?: string;
+  numbered?: boolean;
+  steps?: readonly ProcessStepData[];
+};
+
+export function ProcessSection({
+  eyebrow = "Our Process",
+  heading = "A Simple & Transparent Development Process",
+  numbered = false,
+  steps = processSteps,
+}: ProcessSectionProps) {
   return (
     <section
       aria-labelledby="process-heading"
@@ -14,17 +28,21 @@ export function ProcessSection() {
       <Container size="xl">
         <div className={styles.layout}>
           <div className={styles.intro}>
-            <p className={styles.eyebrow}>Our Process</p>
+            <p className={styles.eyebrow}>{eyebrow}</p>
             <h2 className={styles.heading} id="process-heading">
-              A Simple &amp; Transparent Development Process
+              {heading}
             </h2>
           </div>
 
-          <ol className={styles.steps}>
-            {processSteps.map((step, index) => (
+          <ol
+            className={styles.steps}
+            style={{ "--step-count": steps.length } as CSSProperties}
+          >
+            {steps.map((step, index) => (
               <ProcessStep
-                isLast={index === processSteps.length - 1}
+                isLast={index === steps.length - 1}
                 key={step.title}
+                number={numbered ? index + 1 : undefined}
                 step={step}
               />
             ))}

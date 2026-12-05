@@ -1,0 +1,54 @@
+.skeleton span {
+  display: block;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, var(--surface-muted), var(--surface-raised), var(--surface-muted));
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.hero {
+  padding-block: var(--space-16);
+}
+
+.hero span + span {
+  margin-top: var(--space-4);
+}
+
+.lineShort {
+  width: 9rem;
+  height: 0.875rem;
+}
+
+.lineTitle {
+  width: min(32rem, 90%);
+  height: 2.5rem;
+}
+
+.line {
+  width: min(26rem, 80%);
+  height: 1rem;
+}
+
+.body {
+  padding-block: var(--section-pad-y);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--grid-gap);
+}
+
+.card {
+  height: 9rem;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}

@@ -67,7 +67,7 @@
 
 .logoText {
   font-size: 1.75rem;
-  font-weight: 750;
+  font-weight: var(--fw-heavy);
   line-height: 1;
 }
 
@@ -79,7 +79,7 @@
   max-width: 19rem;
   margin-top: 0.875rem;
   color: var(--ink-300);
-  font-size: 0.8125rem;
+  font-size: var(--fs-sm);
   line-height: 1.5;
 }
 
@@ -128,8 +128,8 @@ a.socialLink:hover {
 .columnHeading {
   margin-bottom: 0.75rem;
   color: var(--white);
-  font-size: 0.875rem;
-  font-weight: 700;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
   line-height: 1.25;
 }
 
@@ -144,7 +144,7 @@ a.socialLink:hover {
 .linkList a,
 .contactRow a {
   color: var(--ink-300);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   line-height: 1.4;
   transition: color 200ms ease;
 }
@@ -293,4 +293,10 @@ a.socialLink:hover {
   a.socialLink:hover {
     transform: none;
   }
+}
+
+.copyright {
+  margin-top: var(--space-3);
+  color: var(--ink-300);
+  font-size: var(--fs-xs);
 }

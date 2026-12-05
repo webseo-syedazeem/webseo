@@ -1,14 +1,18 @@
+import { cacheLife } from "next/cache";
 import Link from "next/link";
 
 import { Container } from "@/components/ui";
-import { contactConfig } from "@/config/contact";
 import {
   footerIndustryLinks,
   footerQuickLinks,
   footerServiceLinks,
-  footerSocialPlatforms,
-  type FooterSocialPlatform,
-} from "@/config/footer";
+} from "@/config/navigation";
+import {
+  getSiteSettings,
+  phoneHref,
+  socialPlatforms,
+  type SocialPlatform,
+} from "@/lib/data/settings";
 
 import { ContactIcon, SocialIcon, WorldMapGraphic } from "./footer-icons";
 import styles from "./footer.module.css";
@@ -58,34 +62,24 @@ function FooterNavigation({
   );
 }
 
-function SocialItem({ platform }: { platform: FooterSocialPlatform }) {
-  const href = contactConfig.social[platform];
-  const label = platform === "x" ? "X (Twitter)" : platform[0].toUpperCase() + platform.slice(1);
-
-  if (href) {
-    return (
-      <a aria-label={`WebSEO on ${label}`} className={styles.socialLink} href={href} rel="noreferrer" target="_blank">
-        <SocialIcon platform={platform} />
-      </a>
-    );
-  }
-
-  return (
-    <span
-      aria-label={`${label} profile pending verification`}
-      className={`${styles.socialLink} ${styles.socialUnavailable}`}
-      role="img"
-      title={`${label} URL pending verification`}
-    >
-      <SocialIcon platform={platform} />
-    </span>
-  );
+async function CopyrightYear() {
+  "use cache";
+  cacheLife("days");
+  return <>{new Date().getFullYear()}</>;
 }
 
-export function Footer() {
-  const phoneIsPublishable = contactConfig.phone.isVerified;
-  const emailIsPublishable = contactConfig.email.isVerified && contactConfig.email.href;
-  const locationIsPublishable = contactConfig.location.isVerified && contactConfig.location.display;
+const socialLabels: Record<SocialPlatform, string> = {
+  facebook: "Facebook",
+  instagram: "Instagram",
+  linkedin: "LinkedIn",
+  x: "X (Twitter)",
+  youtube: "YouTube",
+};
+
+export async function Footer() {
+  const settings = await getSiteSettings();
+  const socials = socialPlatforms.filter((platform) => settings.social[platform]);
+  const hasContact = Boolean(settings.phone || settings.email || settings.address);
 
   return (
     <footer className={`${styles.footer} theme-dark`}>
@@ -97,11 +91,25 @@ export function Footer() {
               A global technology company delivering websites, software, mobile
               apps and AI solutions to businesses worldwide.
             </p>
-            <div aria-label="WebSEO social profiles" className={styles.socials}>
-              {footerSocialPlatforms.map((platform) => (
-                <SocialItem key={platform} platform={platform} />
-              ))}
-            </div>
+            <p className={styles.copyright}>
+              © <CopyrightYear /> {settings.siteName}. All rights reserved.
+            </p>
+            {socials.length > 0 ? (
+              <div aria-label="WebSEO social profiles" className={styles.socials}>
+                {socials.map((platform) => (
+                  <a
+                    aria-label={`WebSEO on ${socialLabels[platform]}`}
+                    className={styles.socialLink}
+                    href={settings.social[platform]}
+                    key={platform}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    <SocialIcon platform={platform} />
+                  </a>
+                ))}
+              </div>
+            ) : null}
           </div>
 
           <FooterNavigation heading="Quick Links" id="footer-quick-links" links={footerQuickLinks} />
@@ -114,26 +122,30 @@ export function Footer() {
                 Contact Us
               </h2>
               <address className={styles.contactList}>
-                <div className={styles.contactRow}>
-                  <ContactIcon name="phone" />
-                  {phoneIsPublishable ? (
-                    <a href={contactConfig.phone.href}>{contactConfig.phone.display}</a>
-                  ) : (
-                    <span>Phone pending verification</span>
-                  )}
-                </div>
-                <div className={styles.contactRow}>
-                  <ContactIcon name="email" />
-                  {emailIsPublishable ? (
-                    <a href={contactConfig.email.href ?? undefined}>{contactConfig.email.display}</a>
-                  ) : (
-                    <span>Email pending verification</span>
-                  )}
-                </div>
-                <div className={styles.contactRow}>
-                  <ContactIcon name="location" />
-                  <span>{locationIsPublishable ? contactConfig.location.display : "Location pending verification"}</span>
-                </div>
+                {settings.phone ? (
+                  <div className={styles.contactRow}>
+                    <ContactIcon name="phone" />
+                    <a href={phoneHref(settings.phone)}>{settings.phone}</a>
+                  </div>
+                ) : null}
+                {settings.email ? (
+                  <div className={styles.contactRow}>
+                    <ContactIcon name="email" />
+                    <a href={`mailto:${settings.email}`}>{settings.email}</a>
+                  </div>
+                ) : null}
+                {settings.address ? (
+                  <div className={styles.contactRow}>
+                    <ContactIcon name="location" />
+                    <span>{settings.address}</span>
+                  </div>
+                ) : null}
+                {!hasContact ? (
+                  <div className={styles.contactRow}>
+                    <ContactIcon name="email" />
+                    <Link href="/contact">Send us a message</Link>
+                  </div>
+                ) : null}
               </address>
             </div>
             <WorldMapGraphic className={styles.worldMap} />

@@ -6,9 +6,10 @@ import styles from "./process-section.module.css";
 type ProcessStepProps = {
   step: ProcessStepData;
   isLast: boolean;
+  number?: number;
 };
 
-export function ProcessStep({ step, isLast }: ProcessStepProps) {
+export function ProcessStep({ step, isLast, number }: ProcessStepProps) {
   return (
     <li className={styles.step}>
       <div className={styles.iconShell}>
@@ -16,7 +17,10 @@ export function ProcessStep({ step, isLast }: ProcessStepProps) {
       </div>
 
       <div className={styles.stepCopy}>
-        <h3 className={styles.stepTitle}>{step.title}</h3>
+        <h3 className={styles.stepTitle}>
+          {number ? `${number}. ` : null}
+          {step.title}
+        </h3>
         <p className={styles.stepDescription}>{step.description}</p>
       </div>
 

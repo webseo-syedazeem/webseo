@@ -1,4 +1,6 @@
-import { ButtonLink, Container } from "@/components/ui";
+import Link from "next/link";
+
+import { buttonStyles, Container } from "@/components/ui";
 
 import styles from "./final-cta-section.module.css";
 
@@ -18,7 +20,24 @@ function ArrowIcon() {
   );
 }
 
-export function FinalCtaSection() {
+type CtaAction = {
+  href: string;
+  label: string;
+};
+
+type FinalCtaSectionProps = {
+  description?: string;
+  heading?: string;
+  primaryAction?: CtaAction;
+  secondaryAction?: CtaAction;
+};
+
+export function FinalCtaSection({
+  description = "Have a project in mind? Get a free consultation and see how we can turn your idea into a powerful digital solution.",
+  heading = "Let's Build Your Next Big Idea",
+  primaryAction = { href: "/contact#consultation", label: "Get a Free Consultation" },
+  secondaryAction,
+}: FinalCtaSectionProps) {
   return (
     <section
       aria-labelledby="final-cta-heading"
@@ -33,23 +52,36 @@ export function FinalCtaSection() {
 
           <div className={styles.copy}>
             <h2 className={styles.heading} id="final-cta-heading">
-              Let&apos;s Build Your Next Big Idea
+              {heading}
             </h2>
-            <p className={styles.description}>
-              Have a project in mind? Get a free consultation and see how we
-              can turn your idea into a powerful digital solution.
-            </p>
+            <p className={styles.description}>{description}</p>
           </div>
 
-          <ButtonLink
-            className={styles.button}
-            href="/contact#consultation"
-            size="lg"
-            variant="subtle"
-          >
-            <span>Get a Free Consultation</span>
-            <ArrowIcon />
-          </ButtonLink>
+          <div className={styles.actions}>
+            <Link
+              className={buttonStyles({
+                className: styles.button,
+                size: "lg",
+                variant: "subtle",
+              })}
+              href={primaryAction.href}
+            >
+              <span>{primaryAction.label}</span>
+              <ArrowIcon />
+            </Link>
+            {secondaryAction ? (
+              <Link
+                className={buttonStyles({
+                  className: styles.secondaryButton,
+                  size: "lg",
+                  variant: "outline",
+                })}
+                href={secondaryAction.href}
+              >
+                {secondaryAction.label}
+              </Link>
+            ) : null}
+          </div>
         </div>
       </Container>
     </section>

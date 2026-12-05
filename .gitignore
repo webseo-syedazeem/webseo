@@ -57,3 +57,5 @@ next-env.d.ts
 # Environment variables
 .env*
 !.env.example
+# Archives (may contain env files / secrets)
+*.zip

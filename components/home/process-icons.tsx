@@ -43,6 +43,16 @@ export function ProcessIcon({ name, ...props }: ProcessIconProps) {
     );
   }
 
+  if (name === "design") {
+    return (
+      <svg aria-hidden="true" {...sharedProps} {...props}>
+        <rect height="16" rx="1.75" width="24" x="4" y="5" />
+        <path d="M12 27h8M16 21v6" />
+        <path d="m13 15.5 6.5-6.5 2 2-6.5 6.5H13v-2Z" />
+      </svg>
+    );
+  }
+
   if (name === "launch") {
     return (
       <svg aria-hidden="true" {...sharedProps} {...props}>

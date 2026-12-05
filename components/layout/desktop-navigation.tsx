@@ -10,16 +10,11 @@ import {
   type KeyboardEvent,
 } from "react";
 
+import type { NavigationItem } from "@/config/navigation";
+
 import styles from "./header.module.css";
 
-export type NavigationItem = {
-  href: string;
-  label: string;
-  children?: Array<{
-    href: string;
-    label: string;
-  }>;
-};
+export type { NavigationItem };
 
 type DesktopNavigationProps = {
   navigation: NavigationItem[];
