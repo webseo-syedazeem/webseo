@@ -1,17 +1,27 @@
 // Checks that a MongoDB user has exactly the access this website needs.
 // Run it with the NEW restricted user BEFORE putting its URI on Vercel:
 //
-//   MONGODB_URI="mongodb+srv://<new-user>:<password>@<cluster>/..." MONGODB_DB="webseo" npm run check-db
+//   1. Put the new connection string in .env.local (MONGODB_URI=...)
+//   2. npm run check-db
 //
+// The connection string is read from .env.local, so it never appears in the
+// terminal or in shell history, and this script never prints it.
 // It only touches a temporary collection (_access_check) and removes it again.
 import { MongoClient } from "mongodb";
 
 const uri = process.env.MONGODB_URI;
 const dbName = process.env.MONGODB_DB ?? "webseo";
 if (!uri) {
-  console.error("Set MONGODB_URI first.");
+  console.error("MONGODB_URI is not set (it is read from .env.local).");
   process.exit(1);
 }
+
+let userName = "(unknown)";
+try {
+  userName = decodeURIComponent(new URL(uri.replace(/^mongodb(\+srv)?:/, "http:")).username) || userName;
+} catch {}
+console.log(`Checking database user "${userName}" on database "${dbName}"`);
+console.log();
 
 const client = new MongoClient(uri, { serverSelectionTimeoutMS: 10_000 });
 let failed = 0;

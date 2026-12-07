@@ -28,7 +28,7 @@ On Vercel, add the same variables under **Settings → Environment Variables** a
 - **Caching**: public pages are prerendered. Saving in the dashboard clears the matching cache tag at once. Uploaded images are cached and cleared when deleted.
 - **Health check**: `/api/health/db` answers signed-in administrators only.
 - **Activity log**: sign-ins and dashboard changes are recorded in `admin_activity` and shown under Security → Activity Log. Passwords, cookies and anything typed into the login form are never recorded. Entries expire after 180 days.
-- **Database user**: the site only needs `readWrite` on its own database. Check a user with `npm run check-db` before using it.
+- **Database user**: the site only needs `readWrite` on its own database. Check a user with `npm run check-db` before using it, and save a copy of the data with `npm run backup-db` (written to `../db-backups/`, outside the repository). Both read the connection string from `.env.local` and never print it.
 
 ## Pages
 
