@@ -5,6 +5,7 @@ import { FinalCtaSection } from "@/components/home/final-cta-section";
 import { ArrowIcon } from "@/components/icons/feature-icon";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section, SectionHeader } from "@/components/sections/section";
+import { pageHeroImages } from "@/config/images";
 import { getIndustryBySlug, industryHref } from "@/config/industries";
 import { featuredProjects } from "@/config/projects";
 import { getServiceBySlug, serviceHref } from "@/config/services";
@@ -31,10 +32,7 @@ export default function PortfolioPage() {
           { icon: "layers", label: "Business Software" },
           { icon: "smartphone", label: "Mobile Apps" },
         ]}
-        image={{
-          src: "/images/projects/school-management.webp",
-          alt: "Laptop showing a school management dashboard project",
-        }}
+        image={pageHeroImages.portfolio}
         title="Our"
       />
 

@@ -1,5 +1,7 @@
 import type { FeatureIconName } from "@/components/icons/feature-icon";
 
+import { sectionImages } from "./images";
+
 export type IndustryIconName =
   | "education"
   | "healthcare"
@@ -166,6 +168,8 @@ export const industries: readonly IndustryDetail[] = [
     solution: {
       name: "Fintech & Accounting Platforms",
       summary: "Secure digital finance, payments and reporting.",
+      image: sectionImages.financeDashboard.src,
+      imageAlt: sectionImages.financeDashboard.alt,
     },
     hero: {
       title: "Secure Software for Finance & Fintech",
@@ -202,6 +206,8 @@ export const industries: readonly IndustryDetail[] = [
     solution: {
       name: "Fleet & Delivery Tracking",
       summary: "Live tracking, dispatch and delivery management.",
+      image: sectionImages.logisticsDashboard.src,
+      imageAlt: sectionImages.logisticsDashboard.alt,
     },
     hero: {
       title: "Logistics & Fleet Management Software",
@@ -238,6 +244,8 @@ export const industries: readonly IndustryDetail[] = [
     solution: {
       name: "Manufacturing ERP",
       summary: "Production, inventory and finance in one system.",
+      image: sectionImages.manufacturingDashboard.src,
+      imageAlt: sectionImages.manufacturingDashboard.alt,
     },
     hero: {
       title: "ERP & Production Software for Manufacturers",

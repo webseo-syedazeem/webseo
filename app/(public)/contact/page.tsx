@@ -5,6 +5,7 @@ import { ContactIcon } from "@/components/layout/footer-icons";
 import { FeatureIcon } from "@/components/icons/feature-icon";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section } from "@/components/sections/section";
+import { pageHeroImages } from "@/config/images";
 import { industries } from "@/config/industries";
 import { services } from "@/config/services";
 import { buildMetadata } from "@/lib/data/seo";
@@ -45,9 +46,8 @@ export default async function ContactPage() {
           { icon: "chat", label: "Free Consultation" },
           { icon: "lock", label: "Confidential" },
         ]}
+        image={pageHeroImages.contact}
         title="Let's Talk — Get a"
-        visualIcon="chat"
-        visualLabel="We're listening"
       />
 
       <Section labelledBy="contact-form-heading" tone="muted">

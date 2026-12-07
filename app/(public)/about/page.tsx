@@ -10,6 +10,7 @@ import { CheckList, FeatureGrid, sectionStyles } from "@/components/sections/blo
 import { PageHero } from "@/components/sections/page-hero";
 import { Section, SectionHeader } from "@/components/sections/section";
 import { buttonStyles } from "@/components/ui";
+import { pageHeroImages, sectionImages } from "@/config/images";
 import { buildMetadata } from "@/lib/data/seo";
 
 export function generateMetadata() {
@@ -31,10 +32,7 @@ export default function AboutPage() {
           { icon: "users", label: "Expert Team" },
           { icon: "shield", label: "Reliable Delivery" },
         ]}
-        image={{
-          src: "/images/home/hero-team.webp",
-          alt: "WebSEO developers collaborating on a software project",
-        }}
+        image={pageHeroImages.about}
         title="About"
       />
 
@@ -42,10 +40,10 @@ export default function AboutPage() {
         <div className={sectionStyles.split}>
           <div className={sectionStyles.splitMedia}>
             <Image
-              alt="Team reviewing a product design on a large monitor"
+              alt={sectionImages.aboutTeam.alt}
               fill
               sizes="(max-width: 63.999rem) 100vw, 50vw"
-              src="/images/home/hero-team.webp"
+              src={sectionImages.aboutTeam.src}
               unoptimized
             />
           </div>

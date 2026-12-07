@@ -37,9 +37,9 @@ export const defaultSettings: SiteSettings = {
   defaultOgImage: siteConfig.defaultOgImage,
   googleVerification: "",
   bingVerification: "",
-  phone: "",
-  email: "",
-  address: "",
+  phone: "+92 304 144 2334",
+  email: "sales@webseo.com.pk",
+  address: "28 UM, Zainab Plaza, Model Town Link Rd, Phase 3 GECH Society, Lahore",
   social: { linkedin: "", facebook: "", instagram: "", youtube: "", x: "" },
 };
 

@@ -11,31 +11,11 @@ import { PageHero } from "@/components/sections/page-hero";
 import { PageSkeleton } from "@/components/sections/page-skeleton";
 import { Section, SectionHeader } from "@/components/sections/section";
 import { buttonStyles } from "@/components/ui";
+import { serviceHeroImages } from "@/config/images";
 import { serviceProcessSteps } from "@/config/process";
 import { getProjectsForService } from "@/config/projects";
 import { getServiceBySlug, serviceHref, services } from "@/config/services";
 import { buildMetadata } from "@/lib/data/seo";
-
-const heroImages: Record<string, { src: string; alt: string }> = {
-  "website-development": {
-    src: "/images/projects/ecommerce-store.webp",
-    alt: "Laptop showing a modern, responsive storefront website",
-  },
-  "custom-software-development": {
-    src: "/images/projects/school-management.webp",
-    alt: "Laptop showing a custom management dashboard with analytics",
-  },
-  "e-commerce": {
-    src: "/images/projects/ecommerce-store.webp",
-    alt: "Laptop showing an online sportswear store",
-  },
-};
-
-const visualIcons = {
-  "mobile-app-development": "smartphone",
-  "ai-automation": "bot",
-  "ui-ux-design": "palette",
-} as const;
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
@@ -51,7 +31,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
     title: service.seo.title,
     description: service.seo.description,
     keywords: service.seo.keywords,
-    image: heroImages[service.slug]?.src,
+    image: serviceHeroImages[service.slug]?.src,
   });
 }
 
@@ -75,12 +55,10 @@ async function ServiceContent({ params }: Pick<PageProps<"/services/[slug]">, "p
         description={service.hero.description}
         eyebrow={service.hero.eyebrow}
         highlights={service.hero.highlights}
-        image={heroImages[service.slug]}
+        image={serviceHeroImages[service.slug]}
         primaryAction={{ href: `/contact?service=${encodeURIComponent(service.title)}#quote`, label: "Get a Free Quote" }}
         secondaryAction={{ href: "/contact#consultation", label: "Talk to an Expert", icon: "chat" }}
         title={service.hero.title}
-        visualIcon={visualIcons[service.slug as keyof typeof visualIcons] ?? "code"}
-        visualLabel={service.title}
       />
 
       <Section labelledBy="offer-heading" tone="light">

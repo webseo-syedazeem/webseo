@@ -2,6 +2,7 @@ import { FinalCtaSection } from "@/components/home/final-cta-section";
 import { FeatureGrid, IndustryCards } from "@/components/sections/blocks";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section, SectionHeader } from "@/components/sections/section";
+import { pageHeroImages } from "@/config/images";
 import { industries } from "@/config/industries";
 import { buildMetadata } from "@/lib/data/seo";
 
@@ -24,10 +25,7 @@ export default function SolutionsPage() {
           { icon: "settings", label: "Fully Customisable" },
           { icon: "chat", label: "Ongoing Support" },
         ]}
-        image={{
-          src: "/images/projects/hospital-management.webp",
-          alt: "Laptop showing a hospital management system dashboard",
-        }}
+        image={pageHeroImages.solutions}
         title="Ready-to-Customise Business"
       />
 

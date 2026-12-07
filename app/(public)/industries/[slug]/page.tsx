@@ -11,18 +11,10 @@ import { PageHero } from "@/components/sections/page-hero";
 import { PageSkeleton } from "@/components/sections/page-skeleton";
 import { Section, SectionHeader } from "@/components/sections/section";
 import { buttonStyles } from "@/components/ui";
+import { industryHeroImages } from "@/config/images";
 import { getIndustryBySlug, industries, industryHref } from "@/config/industries";
 import { getServiceBySlug, type ServiceDetail } from "@/config/services";
 import { buildMetadata } from "@/lib/data/seo";
-
-const industryVisualIcons = {
-  education: "book",
-  healthcare: "heart",
-  retail: "cart",
-  finance: "wallet",
-  logistics: "truck",
-  manufacturing: "factory",
-} as const;
 
 export function generateStaticParams() {
   return industries.map((industry) => ({ slug: industry.slug }));
@@ -38,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/industries/[slug]
     title: industry.seo.title,
     description: industry.seo.description,
     keywords: industry.seo.keywords,
-    image: industry.solution.image,
+    image: industryHeroImages[industry.slug]?.src,
   });
 }
 
@@ -65,16 +57,10 @@ async function IndustryContent({ params }: Pick<PageProps<"/industries/[slug]">,
         ]}
         description={industry.hero.description}
         eyebrow={`${industry.title} · ${industry.tagline}`}
-        image={
-          industry.solution.image
-            ? { src: industry.solution.image, alt: industry.solution.imageAlt ?? industry.solution.name }
-            : undefined
-        }
+        image={industryHeroImages[industry.slug]}
         primaryAction={{ href: `/contact?service=${encodeURIComponent(industry.solution.name)}#quote`, label: "Get a Free Quote" }}
         secondaryAction={{ href: "/contact#consultation", label: "Book a Demo", icon: "chat" }}
         title={industry.hero.title}
-        visualIcon={industryVisualIcons[industry.icon]}
-        visualLabel={industry.solution.name}
       />
 
       <Section labelledBy="solution-heading" tone="light">

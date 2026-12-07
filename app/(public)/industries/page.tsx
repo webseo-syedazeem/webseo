@@ -4,6 +4,7 @@ import { WhyChooseSection } from "@/components/home/why-choose-section";
 import { IndustryCards } from "@/components/sections/blocks";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section, SectionHeader } from "@/components/sections/section";
+import { pageHeroImages } from "@/config/images";
 import { industries } from "@/config/industries";
 import { buildMetadata } from "@/lib/data/seo";
 
@@ -26,9 +27,8 @@ export default function IndustriesPage() {
           { icon: "shield", label: "Secure & Compliant" },
           { icon: "rocket", label: "Built to Scale" },
         ]}
+        image={pageHeroImages.industries}
         title="Industries We"
-        visualIcon="globe"
-        visualLabel="6 Industries"
       />
 
       <Section labelledBy="industries-list-heading" tone="muted">

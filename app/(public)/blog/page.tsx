@@ -6,6 +6,7 @@ import { FinalCtaSection } from "@/components/home/final-cta-section";
 import { FeatureIcon } from "@/components/icons/feature-icon";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section, SectionHeader } from "@/components/sections/section";
+import { pageHeroImages } from "@/config/images";
 import { getPublishedPosts } from "@/lib/data/posts";
 import { buildMetadata } from "@/lib/data/seo";
 
@@ -52,9 +53,8 @@ export default function BlogPage() {
           { icon: "search", label: "SEO Insights" },
           { icon: "sparkles", label: "AI & Tech Trends" },
         ]}
+        image={pageHeroImages.blog}
         title="Insights &"
-        visualIcon="book"
-        visualLabel="Latest Articles"
       />
 
       <Section labelledBy="posts-heading" tone="muted">

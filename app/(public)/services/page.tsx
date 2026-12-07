@@ -4,6 +4,7 @@ import { ProcessSection } from "@/components/home/process-section";
 import { ServiceShowcase, TechStack } from "@/components/sections/blocks";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section, SectionHeader } from "@/components/sections/section";
+import { pageHeroImages } from "@/config/images";
 import { services } from "@/config/services";
 import { buildMetadata } from "@/lib/data/seo";
 
@@ -26,10 +27,7 @@ export default function ServicesPage() {
           { icon: "rocket", label: "Scalable & Secure" },
           { icon: "chat", label: "Ongoing Support" },
         ]}
-        image={{
-          src: "/images/home/hero-team.webp",
-          alt: "Developer working on code across multiple monitors",
-        }}
+        image={pageHeroImages.services}
         title="Our"
       />
 

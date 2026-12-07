@@ -9,7 +9,7 @@ export const siteConfig = {
   defaultTitle: "WebSEO — Websites, Software, Mobile Apps & AI Solutions",
   defaultDescription:
     "WebSEO builds websites, custom software, mobile apps and AI solutions for startups, businesses and enterprises worldwide.",
-  defaultOgImage: "/images/home/hero-team.webp",
+  defaultOgImage: "/images/og-default.jpg",
   locale: "en_US",
 } as const;
 
