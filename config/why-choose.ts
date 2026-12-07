@@ -14,7 +14,7 @@ export type WhyChooseFeature = {
 export const whyChooseFeatures: readonly WhyChooseFeature[] = [
   {
     title: "Experienced Team",
-    description: ["Skilled and certified", "developers & designers"],
+    description: ["Skilled and experienced", "developers & designers"],
     icon: "experience",
     verificationStatus: "unverified",
   },

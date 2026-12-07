@@ -181,11 +181,11 @@ export const industries: readonly IndustryDetail[] = [
       { icon: "file", title: "Loan Management", description: "Applications, approvals, schedules and collections." },
       { icon: "chart", title: "Accounting & Reports", description: "Ledgers, statements and financial dashboards." },
       { icon: "card", title: "Payment Integration", description: "Gateways, cards and bank integrations." },
-      { icon: "shield", title: "KYC & Compliance", description: "Identity checks, audit trails and controls." },
+      { icon: "shield", title: "KYC & Audit Trails", description: "Identity checks, audit trails and controls." },
       { icon: "bot", title: "Fraud Detection", description: "AI-assisted monitoring and alerts." },
     ],
     benefits: [
-      { icon: "lock", title: "Bank-Grade Security", description: "Encryption, access control and audit logs." },
+      { icon: "lock", title: "Security-Focused Design", description: "Encryption, access control and audit logs." },
       { icon: "zap", title: "Faster Processing", description: "Automated approvals and reconciliations." },
       { icon: "eye", title: "Full Visibility", description: "Real-time reporting for every transaction." },
       { icon: "layers", title: "Built to Scale", description: "Architecture ready for growing volumes." },

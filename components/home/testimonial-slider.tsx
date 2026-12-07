@@ -135,7 +135,7 @@ export function TestimonialSlider({ testimonials }: TestimonialSliderProps) {
   if (testimonialCount === 0) {
     return (
       <div className={styles.emptyTestimonial} role="status">
-        Approved client testimonials will appear here.
+        Explore our portfolio to see the kind of solutions we build.
       </div>
     );
   }

@@ -1,9 +1,10 @@
 import { Binary, ObjectId } from "mongodb";
 
+import { cleanFileName, type ImageType } from "@/lib/media-types";
 import { getMongoDb } from "@/lib/mongodb";
 
-export const allowedImageTypes = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"] as const;
-export const maxImageBytes = 3 * 1024 * 1024;
+export const MEDIA_TAG = "media";
+export const mediaTag = (id: string) => `${MEDIA_TAG}:${id}`;
 
 export type MediaItem = {
   id: string;
@@ -31,11 +32,11 @@ export function mediaUrl(id: string) {
   return `/media/${id}`;
 }
 
-export async function saveMedia(file: File) {
-  const bytes = Buffer.from(await file.arrayBuffer());
+/** `contentType` must come from detectImageType(), not from the browser. */
+export async function saveMedia(bytes: Buffer, name: string, contentType: ImageType) {
   const result = await (await collection()).insertOne({
-    name: file.name,
-    contentType: file.type,
+    name: cleanFileName(name),
+    contentType,
     size: bytes.byteLength,
     data: new Binary(bytes),
     createdAt: new Date(),

@@ -58,10 +58,12 @@ export async function listLeads(status?: LeadStatus) {
 }
 
 export async function setLeadStatus(id: string, status: LeadStatus) {
+  if (!ObjectId.isValid(id)) return;
   await (await collection()).updateOne({ _id: new ObjectId(id) }, { $set: { status } });
 }
 
 export async function deleteLead(id: string) {
+  if (!ObjectId.isValid(id)) return;
   await (await collection()).deleteOne({ _id: new ObjectId(id) });
 }
 

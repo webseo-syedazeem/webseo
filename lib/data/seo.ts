@@ -67,7 +67,8 @@ export async function deletePageSeoOverride(path: string) {
 export async function listPageSeoOverridesCached(): Promise<Record<string, PageSeoOverride>> {
   "use cache";
   cacheTag(SEO_TAG);
-  cacheLife("hours");
+  // Saving in the dashboard clears this tag at once, so a long life is safe.
+  cacheLife("weeks");
 
   try {
     return Object.fromEntries(await listPageSeoOverrides());
@@ -79,7 +80,8 @@ export async function listPageSeoOverridesCached(): Promise<Record<string, PageS
 async function getPageSeoOverride(path: string) {
   "use cache";
   cacheTag(SEO_TAG, `${SEO_TAG}:${path}`);
-  cacheLife("hours");
+  // Saving in the dashboard clears this tag at once, so a long life is safe.
+  cacheLife("weeks");
 
   try {
     return await readPageSeoOverride(path);

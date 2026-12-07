@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <main className={`${styles.loginPage} theme-dark`}>
+    <main className={`${styles.loginPage} theme-dark`} id="main-content" tabIndex={-1}>
       <div className={styles.loginCard}>
         <div>
           <p className={styles.brand} style={{ paddingInline: 0, marginBottom: "var(--space-4)" }}>

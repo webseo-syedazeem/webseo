@@ -16,6 +16,13 @@ import { getPublishedPostBySlug, getPublishedPosts } from "@/lib/data/posts";
 import { buildMetadata } from "@/lib/data/seo";
 import { markdownToText, renderMarkdown } from "@/lib/markdown";
 
+/*
+ * Serve only complete, prerendered pages. A slug that was not built ahead of
+ * time is rendered once before the response is sent, so an unknown slug gets
+ * a real HTTP 404 instead of a 200 placeholder that fills in later.
+ */
+export const ensureStatic = "navigation";
+
 /** Placeholder so the route builds before the first post exists. */
 const PLACEHOLDER_SLUG = "__no-posts-yet__";
 

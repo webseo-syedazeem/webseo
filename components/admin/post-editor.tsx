@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useActionState, useMemo, useRef, useState, type ChangeEvent } from "react";
 
 import { savePost, type PostFormState } from "@/app/admin/actions/posts";
-import { uploadImage } from "@/app/admin/actions/media";
 import { FeatureIcon } from "@/components/icons/feature-icon";
 import { Button } from "@/components/ui";
 import type { Post } from "@/lib/data/posts";
@@ -12,6 +11,7 @@ import { renderMarkdown, slugify } from "@/lib/markdown";
 
 import styles from "./admin.module.css";
 import { analyzeSeo, CharCounter, SeoScore, SerpPreview } from "./seo-tools";
+import { uploadMedia } from "./upload-media";
 
 type PostEditorProps = {
   post?: Post;
@@ -111,9 +111,7 @@ export function PostEditor({ categories, post, siteUrl }: PostEditorProps) {
     if (!file) return;
     setUploading(true);
     setUploadError("");
-    const data = new FormData();
-    data.append("file", file);
-    const result = await uploadImage({ status: "idle", message: "" }, data);
+    const result = await uploadMedia(file);
     setUploading(false);
     if (result.status !== "success" || !result.url) {
       setUploadError(result.message);
@@ -210,14 +208,28 @@ export function PostEditor({ categories, post, siteUrl }: PostEditorProps) {
           </section>
 
           <section className={styles.card}>
-            <div className={styles.tabs} role="tablist">
+            <div
+              aria-label="Editor view"
+              className={styles.tabs}
+              onKeyDown={(event) => {
+                // Arrow keys move between tabs, as screen-reader users expect.
+                if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+                event.preventDefault();
+                const next = event.key === "Home" ? "write" : event.key === "End" ? "preview" : tab === "write" ? "preview" : "write";
+                setTab(next);
+                event.currentTarget.querySelector<HTMLButtonElement>(`[data-tab="${next}"]`)?.focus();
+              }}
+              role="tablist"
+            >
               {(["write", "preview"] as const).map((value) => (
                 <button
                   aria-selected={tab === value}
                   className={`${styles.tab} ${tab === value ? styles.tabActive : ""}`}
+                  data-tab={value}
                   key={value}
                   onClick={() => setTab(value)}
                   role="tab"
+                  tabIndex={tab === value ? 0 : -1}
                   type="button"
                 >
                   {value === "write" ? "Write" : "Preview"}

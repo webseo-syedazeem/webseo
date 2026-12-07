@@ -15,7 +15,7 @@ export default function NotFound() {
   return (
     <>
       <Header />
-      <main className="theme-dark flex-1">
+      <main className="theme-dark flex-1" id="main-content" tabIndex={-1}>
         <Container className="flex flex-col items-start gap-5 py-24" size="lg">
           <p className="eyebrow">Error 404</p>
           <h1 style={{ fontSize: "var(--fs-page-title)" }}>

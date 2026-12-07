@@ -30,6 +30,8 @@ export function slugify(value: string) {
 
 function safeUrl(url: string) {
   const trimmed = url.trim();
+  // "//host" points at another site, not at a path on this one.
+  if (trimmed.startsWith("//") || trimmed.startsWith("/\\")) return "#";
   if (/^(https?:\/\/|\/|#|mailto:|tel:)/i.test(trimmed)) return trimmed;
   return "#";
 }

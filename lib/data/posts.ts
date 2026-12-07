@@ -152,6 +152,7 @@ export async function createPost(input: PostInput) {
 }
 
 export async function updatePost(id: string, input: PostInput) {
+  if (!ObjectId.isValid(id)) return;
   await (await collection()).updateOne(
     { _id: new ObjectId(id) },
     { $set: { ...toDocumentFields(input), updatedAt: new Date() } },
@@ -159,6 +160,7 @@ export async function updatePost(id: string, input: PostInput) {
 }
 
 export async function deletePost(id: string) {
+  if (!ObjectId.isValid(id)) return null;
   const posts = await collection();
   const doc = await posts.findOneAndDelete({ _id: new ObjectId(id) });
   return doc ? doc.slug : null;

@@ -20,7 +20,7 @@ const serviceOptions = [
 ];
 
 const nextSteps = [
-  { title: "We review your request", description: "A specialist reads your brief within one business day." },
+  { title: "We review your request", description: "A specialist reads your brief and gets back to you." },
   { title: "Free consultation call", description: "We discuss your goals, scope and options." },
   { title: "Proposal & quote", description: "You receive a clear plan, timeline and fixed quote." },
 ];
@@ -42,7 +42,7 @@ export default async function ContactPage() {
         ]}
         description="Tell us about your project. We'll get back to you with ideas, a plan and a free, no-obligation quote."
         highlights={[
-          { icon: "zap", label: "Reply in 1 Business Day" },
+          { icon: "zap", label: "Prompt Reply" },
           { icon: "chat", label: "Free Consultation" },
           { icon: "lock", label: "Confidential" },
         ]}

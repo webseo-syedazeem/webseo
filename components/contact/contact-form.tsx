@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 
 import { submitContactForm, type ContactFormState } from "@/app/(public)/contact/actions";
 import { ArrowIcon } from "@/components/icons/feature-icon";
@@ -20,6 +20,13 @@ type ContactFormProps = {
 
 export function ContactForm({ defaultService = "", serviceOptions }: ContactFormProps) {
   const [state, formAction, pending] = useActionState(submitContactForm, initialState);
+  // Spam check: tells the server how long the form was open before sending.
+  const openedAt = useRef(0);
+  const elapsedInput = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    openedAt.current = performance.now();
+  }, []);
   const options = defaultService && !serviceOptions.includes(defaultService)
     ? [defaultService, ...serviceOptions]
     : serviceOptions;
@@ -34,7 +41,16 @@ export function ContactForm({ defaultService = "", serviceOptions }: ContactForm
   }
 
   return (
-    <form action={formAction} className={styles.form} noValidate>
+    <form
+      action={formAction}
+      className={styles.form}
+      noValidate
+      onSubmit={() => {
+        if (elapsedInput.current) {
+          elapsedInput.current.value = String(Math.round(performance.now() - openedAt.current));
+        }
+      }}
+    >
       {state.status === "error" ? (
         <p className="notice notice-error" role="alert">
           {state.message}
@@ -123,9 +139,10 @@ export function ContactForm({ defaultService = "", serviceOptions }: ContactForm
         Website
         <input autoComplete="off" name="website" tabIndex={-1} />
       </label>
+      <input name="elapsed" ref={elapsedInput} type="hidden" />
 
       <div className={styles.footer}>
-        <p className="field-hint">We reply within one business day. Your details are never shared.</p>
+        <p className="field-hint">We reply as soon as we can. Your details are only used to answer your enquiry.</p>
         <Button disabled={pending} size="lg" type="submit">
           {pending ? "Sending…" : "Send Message"}
           <ArrowIcon />

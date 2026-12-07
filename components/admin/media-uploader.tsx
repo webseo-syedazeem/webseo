@@ -1,22 +1,44 @@
 "use client";
 
-import { useActionState } from "react";
+import { useRouter } from "next/navigation";
+import { useState, type FormEvent } from "react";
 
-import { uploadImage, type UploadState } from "@/app/admin/actions/media";
 import { FeatureIcon } from "@/components/icons/feature-icon";
 import { Button } from "@/components/ui";
 
 import styles from "./admin.module.css";
 import { CopyField } from "./copy-field";
+import { uploadMedia } from "./upload-media";
+
+type UploadState = { status: "idle" | "success" | "error"; message: string; url?: string };
 
 export function MediaUploader() {
-  const [state, formAction, pending] = useActionState<UploadState, FormData>(uploadImage, {
-    status: "idle",
-    message: "",
-  });
+  const router = useRouter();
+  const [state, setState] = useState<UploadState>({ status: "idle", message: "" });
+  const [pending, setPending] = useState(false);
+
+  async function upload(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const file = new FormData(form).get("file");
+
+    if (!(file instanceof File)) {
+      setState({ status: "error", message: "Choose an image to upload." });
+      return;
+    }
+
+    setPending(true);
+    const result = await uploadMedia(file);
+    setPending(false);
+    setState(result);
+    if (result.status === "success") {
+      form.reset();
+      router.refresh();
+    }
+  }
 
   return (
-    <form action={formAction} style={{ display: "grid", gap: "var(--space-4)" }}>
+    <form onSubmit={upload} style={{ display: "grid", gap: "var(--space-4)" }}>
       <label className={styles.dropzone}>
         <FeatureIcon name="cloud" />
         <strong>Choose an image</strong>

@@ -65,7 +65,8 @@ export async function readSettingsFromDb(): Promise<SiteSettings> {
 export async function getSiteSettings(): Promise<SiteSettings> {
   "use cache";
   cacheTag(SETTINGS_TAG);
-  cacheLife("hours");
+  // Saving in the dashboard clears this tag at once, so a long life is safe.
+  cacheLife("weeks");
 
   try {
     return await readSettingsFromDb();

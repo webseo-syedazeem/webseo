@@ -21,15 +21,15 @@ export const homeHero = {
     },
     {
       icon: "experience" as const,
-      lines: ["10+ Years", "of Experience"],
+      lines: ["Experienced", "Developers"],
     },
     {
       icon: "projects" as const,
-      lines: ["500+", "Projects Delivered"],
+      lines: ["End-to-End", "Project Delivery"],
     },
     {
       icon: "satisfaction" as const,
-      lines: ["98%", "Client Satisfaction"],
+      lines: ["Client-Focused", "Support"],
     },
   ],
 } as const;

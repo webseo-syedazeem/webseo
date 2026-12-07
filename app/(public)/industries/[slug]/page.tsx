@@ -16,6 +16,13 @@ import { getIndustryBySlug, industries, industryHref } from "@/config/industries
 import { getServiceBySlug, type ServiceDetail } from "@/config/services";
 import { buildMetadata } from "@/lib/data/seo";
 
+/*
+ * Serve only complete, prerendered pages. A slug that was not built ahead of
+ * time is rendered once before the response is sent, so an unknown slug gets
+ * a real HTTP 404 instead of a 200 placeholder that fills in later.
+ */
+export const ensureStatic = "navigation";
+
 export function generateStaticParams() {
   return industries.map((industry) => ({ slug: industry.slug }));
 }
@@ -23,7 +30,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/industries/[slug]">) {
   const { slug } = await params;
   const industry = getIndustryBySlug(slug);
-  if (!industry) return {};
+  if (!industry) return { title: "Page not found", robots: { index: false } };
 
   return buildMetadata({
     path: industryHref(industry.slug),

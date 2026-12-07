@@ -17,6 +17,13 @@ import { getProjectsForService } from "@/config/projects";
 import { getServiceBySlug, serviceHref, services } from "@/config/services";
 import { buildMetadata } from "@/lib/data/seo";
 
+/*
+ * Serve only complete, prerendered pages. A slug that was not built ahead of
+ * time is rendered once before the response is sent, so an unknown slug gets
+ * a real HTTP 404 instead of a 200 placeholder that fills in later.
+ */
+export const ensureStatic = "navigation";
+
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
 }
@@ -24,7 +31,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/services/[slug]">) {
   const { slug } = await params;
   const service = getServiceBySlug(slug);
-  if (!service) return {};
+  if (!service) return { title: "Page not found", robots: { index: false } };
 
   return buildMetadata({
     path: serviceHref(service.slug),
