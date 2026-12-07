@@ -4,7 +4,7 @@
  */
 export const siteConfig = {
   name: "WebSEO",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://webseo-ochre.vercel.app").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://webseo-pied.vercel.app").replace(/\/$/, ""),
   titleTemplate: "%s | WebSEO",
   defaultTitle: "WebSEO — Websites, Software, Mobile Apps & AI Solutions",
   defaultDescription:
