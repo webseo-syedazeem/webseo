@@ -4,6 +4,7 @@ import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { requireAdmin } from "@/lib/auth";
+import { logActivity } from "@/lib/data/activity";
 import {
   createPost,
   deletePost,
@@ -35,7 +36,7 @@ function refreshPostCaches(...slugs: string[]) {
 }
 
 export async function savePost(_previous: PostFormState, formData: FormData): Promise<PostFormState> {
-  await requireAdmin();
+  const session = await requireAdmin();
 
   const id = text(formData, "id", 40);
   const title = text(formData, "title", 200);
@@ -97,9 +98,19 @@ export async function savePost(_previous: PostFormState, formData: FormData): Pr
       if (!previous) return { status: "error", message: "This post no longer exists." };
       await updatePost(id, input);
       refreshPostCaches(slug, previous.slug);
+      const wasPublished = previous.status === "published";
+      await logActivity(
+        status === "published" && !wasPublished ? "post.published" : status !== "published" && wasPublished ? "post.unpublished" : "post.updated",
+        { actor: session.email, target: `/blog/${slug}`, detail: title },
+      );
     } else {
       savedId = await createPost(input);
       refreshPostCaches(slug);
+      await logActivity(status === "published" ? "post.published" : "post.created", {
+        actor: session.email,
+        target: `/blog/${slug}`,
+        detail: title,
+      });
     }
   } catch {
     return { status: "error", message: "Could not save the post. Check the database connection and try again." };
@@ -109,9 +120,12 @@ export async function savePost(_previous: PostFormState, formData: FormData): Pr
 }
 
 export async function removePost(formData: FormData) {
-  await requireAdmin();
+  const session = await requireAdmin();
   const id = String(formData.get("id") ?? "");
   const slug = await deletePost(id);
-  if (slug) refreshPostCaches(slug);
+  if (slug) {
+    refreshPostCaches(slug);
+    await logActivity("post.deleted", { actor: session.email, target: `/blog/${slug}` });
+  }
   redirect("/admin/blogs?deleted=1");
 }

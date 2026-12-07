@@ -1,4 +1,5 @@
 import { getAdminSession } from "@/lib/auth";
+import { logActivity } from "@/lib/data/activity";
 import { mediaUrl, saveMedia } from "@/lib/data/media";
 import { detectImageType, maxImageBytes, maxUploadRequestBytes } from "@/lib/media-types";
 import { isSameOrigin } from "@/lib/request";
@@ -19,7 +20,8 @@ export async function POST(request: Request) {
     return reply(403, { status: "error", message: "Upload refused." });
   }
 
-  if (!(await getAdminSession())) {
+  const session = await getAdminSession();
+  if (!session) {
     return reply(401, { status: "error", message: "Your session has ended. Sign in again." });
   }
 
@@ -53,6 +55,7 @@ export async function POST(request: Request) {
 
   try {
     const id = await saveMedia(bytes, file.name, contentType);
+    await logActivity("media.uploaded", { actor: session.email, target: mediaUrl(id), detail: contentType });
     return reply(200, { status: "success", message: "Image uploaded.", url: mediaUrl(id) });
   } catch {
     return reply(500, { status: "error", message: "Upload failed. Check the database connection." });

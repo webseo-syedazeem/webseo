@@ -12,7 +12,7 @@ import { Section, SectionHeader } from "@/components/sections/section";
 import { buttonStyles, Container } from "@/components/ui";
 import { absoluteUrl, siteConfig } from "@/config/site";
 import { formatDate } from "@/lib/format";
-import { getPublishedPostBySlug, getPublishedPosts } from "@/lib/data/posts";
+import { findPublishedPost, getPublishedPosts } from "@/lib/data/posts";
 import { buildMetadata } from "@/lib/data/seo";
 import { markdownToText, renderMarkdown } from "@/lib/markdown";
 
@@ -35,7 +35,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">) {
   const { slug } = await params;
-  const post = await getPublishedPostBySlug(slug);
+  const post = await findPublishedPost(slug);
   if (!post) return { title: "Article not found", robots: { index: false } };
 
   return buildMetadata({
@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">) {
 
 async function Article({ params }: Pick<PageProps<"/blog/[slug]">, "params">) {
   const { slug } = await params;
-  const post = await getPublishedPostBySlug(slug);
+  const post = await findPublishedPost(slug);
   if (!post) notFound();
 
   const { html, headings } = renderMarkdown(post.content);

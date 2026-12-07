@@ -103,7 +103,7 @@ async function ServiceContent({ params }: Pick<PageProps<"/services/[slug]">, "p
               <ArrowIcon />
             </Link>
           }
-          eyebrow="Our Work"
+          eyebrow="Sample Solutions"
           id="projects-heading"
           title={service.projectsHeading}
         />

@@ -2,7 +2,8 @@
 
 import { redirect } from "next/navigation";
 
-import { createSession, destroySession, verifyCredentials } from "@/lib/auth";
+import { createSession, destroySession, getAdminSession, verifyCredentials } from "@/lib/auth";
+import { logActivity } from "@/lib/data/activity";
 import { clearRateLimit, hitRateLimit, readRateLimit } from "@/lib/rate-limit";
 import { getClientKey } from "@/lib/request";
 
@@ -12,8 +13,11 @@ export type LoginState = { error: string };
  * Login throttling (stored in MongoDB, so it survives restarts and applies
  * across server instances).
  *
- * - Each IP address may fail 5 times in 15 minutes, then it is locked out
- *   until that window ends.
+ * - Each IP address gets 5 attempts in 15 minutes, then it is locked out
+ *   until that window ends. A successful sign-in clears its counter.
+ * - Every attempt is counted BEFORE the password is checked, in one atomic
+ *   database update. Requests sent at the same moment therefore cannot all
+ *   slip through on a stale count.
  * - Lockouts are per IP address, never per account, so an attacker cannot
  *   lock the real administrator out by guessing on purpose.
  * - If failures pile up from many addresses at once (a distributed attack),
@@ -21,7 +25,7 @@ export type LoginState = { error: string };
  *   who enters the correct password is not affected.
  */
 const WINDOW_MS = 15 * 60 * 1000;
-const MAX_FAILURES_PER_IP = 5;
+const MAX_ATTEMPTS_PER_IP = 5;
 const GLOBAL_FAILURES_BEFORE_STRICT = 30;
 const GLOBAL_KEY = "login:all";
 
@@ -35,13 +39,18 @@ export async function login(_previous: LoginState, formData: FormData): Promise<
   const password = String(formData.get("password") ?? "").slice(0, 1024);
 
   let ipKey: string;
+  let attempt: Awaited<ReturnType<typeof hitRateLimit>>;
+  let allowed: number;
   try {
     ipKey = `login:ip:${await getClientKey()}`;
-    const [ip, global] = await Promise.all([readRateLimit(ipKey), readRateLimit(GLOBAL_KEY)]);
-    const allowed = global.count >= GLOBAL_FAILURES_BEFORE_STRICT ? 1 : MAX_FAILURES_PER_IP;
+    const [counted, global] = await Promise.all([hitRateLimit(ipKey, WINDOW_MS), readRateLimit(GLOBAL_KEY)]);
+    attempt = counted;
+    allowed = global.count >= GLOBAL_FAILURES_BEFORE_STRICT ? 1 : MAX_ATTEMPTS_PER_IP;
 
-    if (ip.count >= allowed) {
-      return { error: lockedMessage(ip.retryAfterSeconds) };
+    if (attempt.count > allowed) {
+      // Logged once per lockout, not for every blocked request.
+      if (attempt.count === allowed + 1) await logActivity("login.locked");
+      return { error: lockedMessage(attempt.retryAfterSeconds) };
     }
   } catch {
     // Without the limiter we cannot protect the login, so refuse to try.
@@ -56,12 +65,11 @@ export async function login(_previous: LoginState, formData: FormData): Promise<
   }
 
   if (!valid) {
-    try {
-      const [ip] = await Promise.all([hitRateLimit(ipKey, WINDOW_MS), hitRateLimit(GLOBAL_KEY, WINDOW_MS)]);
-      if (ip.count >= MAX_FAILURES_PER_IP) return { error: lockedMessage(ip.retryAfterSeconds) };
-    } catch {
-      // The attempt is still rejected below.
-    }
+    await hitRateLimit(GLOBAL_KEY, WINDOW_MS).catch(() => undefined);
+    // Nothing typed into the form is logged — not even the email box, since
+    // a password is sometimes typed there by mistake.
+    await logActivity("login.failed");
+    if (attempt.count >= allowed) return { error: lockedMessage(attempt.retryAfterSeconds) };
     return { error: "Incorrect email or password." };
   }
 
@@ -71,11 +79,14 @@ export async function login(_previous: LoginState, formData: FormData): Promise<
   } catch {
     return { error: "Sign-in is temporarily unavailable. Please try again in a moment." };
   }
+  await logActivity("login.success", { actor: email.trim().toLowerCase() });
 
   redirect("/admin");
 }
 
 export async function logout() {
+  const session = await getAdminSession();
   await destroySession();
+  if (session) await logActivity("logout", { actor: session.email });
   redirect("/admin/login");
 }

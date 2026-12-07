@@ -36,18 +36,31 @@ export async function hitRateLimit(key: string, windowMs: number): Promise<RateL
 
   const now = new Date();
   const active = { $gt: ["$expiresAt", now] };
-  const doc = await (await collection()).findOneAndUpdate(
-    { _id: key },
-    [
-      {
-        $set: {
-          count: { $cond: [active, { $add: ["$count", 1] }, 1] },
-          expiresAt: { $cond: [active, "$expiresAt", new Date(now.getTime() + windowMs)] },
+  const counters = await collection();
+  const increment = () =>
+    counters.findOneAndUpdate(
+      { _id: key },
+      [
+        {
+          $set: {
+            count: { $cond: [active, { $add: ["$count", 1] }, 1] },
+            expiresAt: { $cond: [active, "$expiresAt", new Date(now.getTime() + windowMs)] },
+          },
         },
-      },
-    ],
-    { upsert: true, returnDocument: "after" },
-  );
+      ],
+      { upsert: true, returnDocument: "after" },
+    );
+
+  let doc: RateLimitDocument | null;
+  try {
+    doc = await increment();
+  } catch (error) {
+    // Two first-ever requests for the same key can both try to insert it.
+    // One wins; the other gets a duplicate-key error and simply counts again
+    // against the document that now exists.
+    if ((error as { code?: number }).code !== 11000) throw error;
+    doc = await increment();
+  }
 
   return toState(doc, now.getTime());
 }

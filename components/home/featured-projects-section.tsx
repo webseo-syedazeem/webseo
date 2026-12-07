@@ -14,15 +14,15 @@ export function FeaturedProjectsSection() {
       <Container size="xl">
         <div className={styles.headingRow}>
           <div>
-            <p className={styles.eyebrow}>Our Work</p>
+            <p className={styles.eyebrow}>What We Build</p>
             <h2 className={styles.heading} id="featured-projects-heading">
-              Featured Projects
+              Sample Solutions
             </h2>
           </div>
 
           <p className={styles.description}>
-            A glimpse of our latest work across web, software and mobile
-            platforms.
+            Demonstration concepts showing the kind of web, software and
+            mobile platforms we build.
           </p>
         </div>
 

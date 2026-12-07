@@ -3,6 +3,7 @@
 import { updateTag } from "next/cache";
 
 import { requireAdmin } from "@/lib/auth";
+import { logActivity } from "@/lib/data/activity";
 import { saveSettings, SETTINGS_TAG, socialPlatforms, type SiteSettings } from "@/lib/data/settings";
 
 export type SettingsFormState = { status: "idle" | "success" | "error"; message: string };
@@ -15,7 +16,7 @@ export async function updateSettings(
   _previous: SettingsFormState,
   formData: FormData,
 ): Promise<SettingsFormState> {
-  await requireAdmin();
+  const session = await requireAdmin();
 
   const social = Object.fromEntries(
     socialPlatforms.map((platform) => [platform, text(formData, `social_${platform}`)]),
@@ -51,5 +52,6 @@ export async function updateSettings(
   }
 
   updateTag(SETTINGS_TAG);
+  await logActivity("settings.updated", { actor: session.email });
   return { status: "success", message: "Settings saved. The live site now uses the new values." };
 }

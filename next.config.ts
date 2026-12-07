@@ -85,6 +85,11 @@ const nextConfig: NextConfig = {
           source: "/blog/:slug((?![a-z0-9]+(?:-[a-z0-9]+)*$)[^/]+)",
           destination: "/_not-found",
         },
+        {
+          // Slugs are at most 90 characters long.
+          source: "/blog/:slug([^/]{91,})",
+          destination: "/_not-found",
+        },
       ],
       afterFiles: [],
       fallback: [],

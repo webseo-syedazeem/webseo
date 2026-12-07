@@ -100,6 +100,35 @@ export async function getPublishedPosts(): Promise<Post[]> {
   }
 }
 
+/**
+ * Slugs of every published post, in one small cached list. Pages check a
+ * requested slug against it first, so a made-up URL is answered without a
+ * database query and without its own cache entry. Publishing, editing or
+ * deleting a post clears the list at once (same tag as the posts).
+ */
+export async function getPublishedSlugs(): Promise<string[]> {
+  "use cache";
+  cacheTag(POSTS_TAG);
+  cacheLife("hours");
+
+  const docs = await (await collection())
+    .find(publishedFilter(), { projection: { slug: 1 } })
+    .toArray();
+  return docs.map((doc) => doc.slug);
+}
+
+/** A published post, or null. Unknown slugs never reach the database. */
+export async function findPublishedPost(slug: string): Promise<Post | null> {
+  let slugs: string[];
+  try {
+    slugs = await getPublishedSlugs();
+  } catch {
+    // If the list can't be loaded, fall back to looking the post up directly.
+    return getPublishedPostBySlug(slug);
+  }
+  return slugs.includes(slug) ? getPublishedPostBySlug(slug) : null;
+}
+
 export async function getPublishedPostBySlug(slug: string): Promise<Post | null> {
   "use cache";
   cacheTag(POSTS_TAG, `${POSTS_TAG}:${slug}`);

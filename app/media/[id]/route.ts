@@ -24,7 +24,10 @@ async function loadMedia(idPromise: Promise<string>) {
     return null;
   }
 
-  cacheLife("max");
+  // Deleting an image clears this entry straight away. The one-day refresh is
+  // a safety net: even if a purge were ever missed, a deleted image could not
+  // be served for longer than that.
+  cacheLife("days");
   return {
     contentType: file.contentType,
     data: Buffer.from(file.data.buffer).toString("base64"),

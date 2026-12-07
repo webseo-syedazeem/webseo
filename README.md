@@ -19,7 +19,7 @@ On Vercel, add the same variables under **Settings → Environment Variables** a
 
 ## Security and caching
 
-- **Login**: 5 failed attempts per IP address in 15 minutes locks that address out until the window ends. Counters live in MongoDB (`rate_limits`).
+- **Login**: 5 attempts per IP address in 15 minutes, counted before the password is checked; then that address is locked out until the window ends. Counters live in MongoDB (`rate_limits`).
 - **Sessions**: stored in MongoDB (`admin_sessions`). Signing out removes the session on the server; changing the admin email, password or `SESSION_SECRET` signs everyone out.
 - **Uploads**: `POST /admin/media/upload` checks the origin, the session and the size before reading the file, then verifies the image from its bytes.
 - **Contact form**: 5 messages per hour and 20 per day per IP address, plus honeypot, timing and link checks.
@@ -27,6 +27,8 @@ On Vercel, add the same variables under **Settings → Environment Variables** a
 - **404s**: unknown service, industry and blog URLs return a real HTTP 404.
 - **Caching**: public pages are prerendered. Saving in the dashboard clears the matching cache tag at once. Uploaded images are cached and cleared when deleted.
 - **Health check**: `/api/health/db` answers signed-in administrators only.
+- **Activity log**: sign-ins and dashboard changes are recorded in `admin_activity` and shown under Security → Activity Log. Passwords, cookies and anything typed into the login form are never recorded. Entries expire after 180 days.
+- **Database user**: the site only needs `readWrite` on its own database. Check a user with `npm run check-db` before using it.
 
 ## Pages
 

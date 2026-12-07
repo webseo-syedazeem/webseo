@@ -56,10 +56,10 @@ export const seoPages: readonly SeoPageEntry[] = [
     path: "/portfolio",
     label: "Portfolio",
     group: "Main pages",
-    title: "Portfolio — Our Work",
+    title: "Portfolio — Sample Solutions",
     description:
-      "A look at websites, software and mobile apps we've designed and built for businesses across industries.",
-    keywords: ["portfolio", "case studies", "software projects"],
+      "Sample website, software and mobile app concepts that show the kind of solutions we design and build.",
+    keywords: ["portfolio", "sample solutions", "software projects"],
   },
   {
     path: "/blog",

@@ -6,16 +6,17 @@ import { headers } from "next/headers";
  * A stable, non-reversible identifier for the visitor's IP address, used as
  * a rate-limit key. The raw address is never stored.
  *
- * Vercel sets these headers itself and overwrites anything the visitor
- * sends, so they can be trusted there. Behind a different proxy, make sure
- * it does the same before relying on this.
+ * On Vercel the address is read from x-forwarded-for, which Vercel
+ * overwrites with the real client address to prevent spoofing; x-real-ip
+ * carries the same value. Headers a visitor could add themselves are not
+ * consulted. Behind any other proxy, confirm it overwrites x-forwarded-for
+ * before relying on this.
  */
 export async function getClientKey() {
   const requestHeaders = await headers();
   const address =
-    requestHeaders.get("x-vercel-forwarded-for")?.split(",")[0] ||
-    requestHeaders.get("x-real-ip") ||
     requestHeaders.get("x-forwarded-for")?.split(",")[0] ||
+    requestHeaders.get("x-real-ip") ||
     "unknown";
 
   return createHmac("sha256", process.env.SESSION_SECRET ?? "webseo")

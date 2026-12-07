@@ -17,6 +17,8 @@ const indexes: Array<[collection: string, keys: IndexSpecification, options: Cre
   // TTL indexes: MongoDB removes expired documents by itself.
   ["rate_limits", { expiresAt: 1 }, { name: "expiresAt_ttl", expireAfterSeconds: 0 }],
   ["admin_sessions", { expiresAt: 1 }, { name: "expiresAt_ttl", expireAfterSeconds: 0 }],
+  // Activity log: newest first, removed after 180 days.
+  ["admin_activity", { createdAt: -1 }, { name: "createdAt_ttl", expireAfterSeconds: 180 * 24 * 60 * 60 }],
 ];
 
 async function createIndexes() {

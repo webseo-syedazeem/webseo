@@ -11,13 +11,13 @@ export const homeHero = {
     href: "/contact#consultation",
   },
   secondaryAction: {
-    label: "View Our Work",
+    label: "View Solutions",
     href: "/portfolio",
   },
   trustHighlights: [
     {
       icon: "globe" as const,
-      lines: ["Serving USA, UK,", "Canada & Australia"],
+      lines: ["Available to Clients", "Worldwide"],
     },
     {
       icon: "experience" as const,

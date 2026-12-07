@@ -86,7 +86,7 @@ export default async function ContactPage() {
               ) : null}
               <li>
                 <FeatureIcon name="globe" />
-                <span>Serving clients in the USA, UK, Canada & Australia</span>
+                <span>Available to clients worldwide</span>
               </li>
             </ul>
 

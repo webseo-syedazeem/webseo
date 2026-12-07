@@ -150,7 +150,7 @@ export const services: readonly ServiceDetail[] = [
       ],
     },
     technologies: ["WordPress", "Laravel", "React", "Next.js", "PHP", "Node.js", "MySQL", "AWS"],
-    projectsHeading: "Featured Website Projects",
+    projectsHeading: "Sample Website Solutions",
     cta: {
       heading: "Let's Build Your Website",
       description:
@@ -244,7 +244,7 @@ export const services: readonly ServiceDetail[] = [
       ],
     },
     technologies: ["Laravel", "Node.js", "React", "Next.js", "Python", "MySQL", "PostgreSQL", "AWS"],
-    projectsHeading: "Featured Software Projects",
+    projectsHeading: "Sample Software Solutions",
     cta: {
       heading: "Let's Build Your Software",
       description:
@@ -338,7 +338,7 @@ export const services: readonly ServiceDetail[] = [
       ],
     },
     technologies: ["Flutter", "React Native", "Swift", "Kotlin", "Firebase", "Node.js", "Laravel", "AWS"],
-    projectsHeading: "Featured App Projects",
+    projectsHeading: "Sample App Solutions",
     cta: {
       heading: "Let's Build Your App",
       description:
@@ -432,7 +432,7 @@ export const services: readonly ServiceDetail[] = [
       ],
     },
     technologies: ["Python", "OpenAI", "LangChain", "Node.js", "n8n", "Zapier", "PostgreSQL", "AWS"],
-    projectsHeading: "Featured Automation Projects",
+    projectsHeading: "Sample Automation Solutions",
     cta: {
       heading: "Let's Automate Your Business",
       description:
@@ -526,7 +526,7 @@ export const services: readonly ServiceDetail[] = [
       ],
     },
     technologies: ["Shopify", "WooCommerce", "Laravel", "Next.js", "React", "Node.js", "Stripe", "AWS"],
-    projectsHeading: "Featured E-Commerce Projects",
+    projectsHeading: "Sample E-Commerce Solutions",
     cta: {
       heading: "Let's Build Your Online Store",
       description:
@@ -619,7 +619,7 @@ export const services: readonly ServiceDetail[] = [
       ],
     },
     technologies: ["Figma", "Adobe XD", "Illustrator", "Photoshop", "Framer", "Webflow", "React", "Next.js"],
-    projectsHeading: "Featured Design Projects",
+    projectsHeading: "Sample Design Solutions",
     cta: {
       heading: "Let's Design Your Product",
       description:

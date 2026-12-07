@@ -31,6 +31,10 @@ const groups: { label: string; items: { href: string; label: string; icon: Featu
     label: "Sales",
     items: [{ href: "/admin/leads", label: "Leads & Enquiries", icon: "users" }],
   },
+  {
+    label: "Security",
+    items: [{ href: "/admin/activity", label: "Activity Log", icon: "shield" }],
+  },
 ];
 
 function isActive(pathname: string, href: string) {

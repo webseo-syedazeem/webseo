@@ -22,7 +22,7 @@ export function GlobalTrustSection() {
       <Container size="xl">
         <div className={styles.layout}>
           <h2 className={styles.heading} id="global-trust-heading">
-            <span>Trusted by Businesses</span>
+            <span>Built for Businesses</span>
             <span>Around the World</span>
           </h2>
 

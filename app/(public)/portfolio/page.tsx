@@ -26,7 +26,7 @@ export default function PortfolioPage() {
           { href: "/", label: "Home" },
           { href: "/portfolio", label: "Portfolio" },
         ]}
-        description="A glimpse of the websites, software and mobile platforms we design and build for businesses across industries."
+        description="Examples of the kind of websites, software and mobile platforms we design and build for businesses across industries."
         highlights={[
           { icon: "monitor", label: "Web Platforms" },
           { icon: "layers", label: "Business Software" },
@@ -38,11 +38,11 @@ export default function PortfolioPage() {
 
       <Section labelledBy="projects-heading" tone="light">
         <SectionHeader
-          description="Every project starts with understanding the business behind it. Here's a selection of recent work."
+          description="Every project starts with understanding the business behind it. These are demonstration concepts, not client case studies."
           divider
-          eyebrow="Featured Projects"
+          eyebrow="Sample Solutions"
           id="projects-heading"
-          title="Projects We're Proud Of"
+          title="Solutions We Build"
         />
 
         <ul className={styles.list}>
