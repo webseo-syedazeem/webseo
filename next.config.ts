@@ -49,6 +49,13 @@ const securityHeaders = [
  * answered with the prerendered 404 page at the routing layer — no page is
  * rendered and nothing is written to the cache for made-up URLs.
  */
+/**
+ * A path that matches no route. Rewriting to it gives the same response as any
+ * other unknown URL: the prerendered 404 page with HTTP status 404. (Rewriting
+ * to "/_not-found" itself is served with status 200 on Vercel.)
+ */
+const missingPath = "/__missing";
+
 const unknownSlug = (slugs: readonly string[]) => `((?!(?:${slugs.join("|")})$)[^/]+)`;
 
 const nextConfig: NextConfig = {
@@ -73,22 +80,22 @@ const nextConfig: NextConfig = {
       beforeFiles: [
         {
           source: `/services/:slug${unknownSlug(services.map((service) => service.slug))}`,
-          destination: "/_not-found",
+          destination: missingPath,
         },
         {
           source: `/industries/:slug${unknownSlug(industries.map((industry) => industry.slug))}`,
-          destination: "/_not-found",
+          destination: missingPath,
         },
         {
           // Blog slugs are always lowercase words joined by hyphens. Anything
           // else (".php", ".env", upper case…) cannot be a post.
           source: "/blog/:slug((?![a-z0-9]+(?:-[a-z0-9]+)*$)[^/]+)",
-          destination: "/_not-found",
+          destination: missingPath,
         },
         {
           // Slugs are at most 90 characters long.
           source: "/blog/:slug([^/]{91,})",
-          destination: "/_not-found",
+          destination: missingPath,
         },
       ],
       afterFiles: [],
