@@ -7,20 +7,27 @@ import { Button } from "@/components/ui";
 
 import { useMediaUrl } from "./media-url";
 
-/** Read-only field with the complete image URL and a Copy URL button. */
-export function CopyField({ value, label = "Image URL" }: { value: string; label?: string }) {
+/** Copies a URL to the clipboard and reports how it went for a moment. */
+export function useCopy(url: string) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
-  const url = useMediaUrl(value);
 
   async function copy() {
     try {
       await navigator.clipboard.writeText(url);
       setState("copied");
-      setTimeout(() => setState("idle"), 2000);
     } catch {
       setState("failed");
     }
+    setTimeout(() => setState("idle"), 2000);
   }
+
+  return { state, copy };
+}
+
+/** Read-only field with the complete image URL and a Copy URL button. */
+export function CopyField({ value, label = "Image URL" }: { value: string; label?: string }) {
+  const url = useMediaUrl(value);
+  const { state, copy } = useCopy(url);
 
   return (
     <>
