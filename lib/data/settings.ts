@@ -17,6 +17,8 @@ export type SiteSettings = {
   defaultOgImage: string;
   googleVerification: string;
   bingVerification: string;
+  /** Google Analytics 4 id ("G-XXXXXXXXXX"); analytics stays off while empty. */
+  gaMeasurementId: string;
   phone: string;
   email: string;
   address: string;
@@ -37,6 +39,7 @@ export const defaultSettings: SiteSettings = {
   defaultOgImage: siteConfig.defaultOgImage,
   googleVerification: "",
   bingVerification: "",
+  gaMeasurementId: "",
   phone: "+92 304 144 2334",
   email: "sales@webseo.com.pk",
   address: "28 UM, Zainab Plaza, Model Town Link Rd, Phase 3 GECH Society, Lahore",

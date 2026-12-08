@@ -1,5 +1,6 @@
 import { FinalCtaSection } from "@/components/home/final-cta-section";
 import { FeatureGrid, IndustryCards } from "@/components/sections/blocks";
+import { JsonLd, webPageJsonLd } from "@/components/sections/json-ld";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section, SectionHeader } from "@/components/sections/section";
 import { pageHeroImages } from "@/config/images";
@@ -13,6 +14,7 @@ export function generateMetadata() {
 export default function SolutionsPage() {
   return (
     <main>
+      <JsonLd data={webPageJsonLd("WebPage", "/solutions")} />
       <PageHero
         accent="Solutions"
         breadcrumbs={[

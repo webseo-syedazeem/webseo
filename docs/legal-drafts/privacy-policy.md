@@ -14,7 +14,7 @@ This policy explains what personal information WebSEO ("we", "us") collects thro
 
 **Information collected automatically.** Our hosting provider records standard technical data for each request, such as IP address, browser type and the time of the request. To limit spam and abuse we also keep a short-lived, scrambled (hashed) form of your IP address when you send the contact form. It cannot be turned back into your IP address and is deleted automatically, usually within 24 hours.
 
-**Cookies.** The public website does not set advertising or tracking cookies. A single essential cookie is used only for administrators signing in to the site's dashboard. [Update this section if analytics or other tools are added.]
+**Cookies.** The public website does not set advertising or tracking cookies. A single essential cookie is used only for administrators signing in to the site's dashboard. [Confirm before publishing: the website can optionally use Google Analytics 4. It is off unless a Measurement ID is saved in the dashboard. When it is on, visitors see a consent prompt; the Google Analytics script and its cookies are loaded only after they choose Accept, and the choice is remembered in the browser's local storage under `webseo-analytics-consent`. Events record page use and clicks on phone, email and quote links; they never include names, email addresses, phone numbers or message text. If analytics is enabled, name Google as a provider in the list below and describe how to withdraw consent (clear site data for this website).]
 
 ## 2. How we use your information
 
@@ -38,7 +38,8 @@ We share information only with service providers that help us run the website, u
 
 - **Vercel** — website hosting.
 - **MongoDB Atlas** — database where enquiries are stored.
-- [Email or other providers, if added.]
+- [If enquiry email notifications are enabled: Resend (email delivery), which receives the content of each enquiry in order to email it to our team.]
+- [Other providers, if added.]
 
 We may also disclose information where the law requires it.
 

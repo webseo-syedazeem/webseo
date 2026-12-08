@@ -6,7 +6,7 @@ import { IndustriesSection } from "@/components/home/industries-section";
 import { ProcessSection } from "@/components/home/process-section";
 import { ServicesSection } from "@/components/home/services-section";
 import { WhyChooseSection } from "@/components/home/why-choose-section";
-import { JsonLd, organizationJsonLd } from "@/components/sections/json-ld";
+import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/components/sections/json-ld";
 import { buildMetadata } from "@/lib/data/seo";
 import { getSiteSettings, socialPlatforms } from "@/lib/data/settings";
 
@@ -27,6 +27,7 @@ export default async function Home() {
           sameAs: socialPlatforms.map((platform) => settings.social[platform]).filter(Boolean),
         })}
       />
+      <JsonLd data={websiteJsonLd({ name: settings.siteName, description: settings.defaultDescription })} />
       <Hero />
       <ServicesSection />
       <IndustriesSection />

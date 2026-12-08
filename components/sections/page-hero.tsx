@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { ArrowIcon, ChevronIcon, FeatureIcon, type FeatureIconName } from "@/components/icons/feature-icon";
-import { buttonStyles, Container } from "@/components/ui";
+import { buttonStyles, Container, ResponsiveImage } from "@/components/ui";
 
 import { JsonLd, breadcrumbJsonLd } from "./json-ld";
 import styles from "./page-hero.module.css";
@@ -22,7 +22,8 @@ type PageHeroProps = {
   highlights?: readonly { icon: FeatureIconName; label: string }[];
   primaryAction?: HeroAction;
   secondaryAction?: HeroAction;
-  image?: { src: string; alt: string };
+  /** `width` marks a static image that has pre-built smaller copies. */
+  image?: { src: string; alt: string; width?: number };
   /** Shown in the visual panel when there is no image. */
   visualIcon?: FeatureIconName;
   visualLabel?: string;
@@ -113,15 +114,27 @@ export function PageHero({
         <div className={styles.visual} aria-hidden={image ? undefined : true}>
           {image ? (
             <div className={styles.imageFrame}>
-              <Image
-                alt={image.alt}
-                className={styles.image}
-                fill
-                priority
-                sizes="(max-width: 63.999rem) 100vw, 50vw"
-                src={image.src}
-                unoptimized={image.src.endsWith(".webp")}
-              />
+              {image.width ? (
+                  <ResponsiveImage
+                    alt={image.alt}
+                    className={styles.image}
+                    priority
+                    sizes="(max-width: 63.999rem) 100vw, 50vw"
+                    src={image.src}
+                    width={image.width}
+                  />
+                ) : (
+                  <Image
+                    alt={image.alt}
+                    className={styles.image}
+                    fetchPriority="high"
+                    fill
+                    loading="eager"
+                    sizes="(max-width: 63.999rem) 100vw, 50vw"
+                    src={image.src}
+                    unoptimized={image.src.endsWith(".webp")}
+                  />
+                )}
             </div>
           ) : (
             <div className={styles.graphic}>

@@ -1,14 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 import { FinalCtaSection } from "@/components/home/final-cta-section";
 import { ArrowIcon } from "@/components/icons/feature-icon";
 import { CheckList, FeatureGrid, sectionStyles, ServiceShowcase } from "@/components/sections/blocks";
 import { JsonLd, serviceJsonLd } from "@/components/sections/json-ld";
 import { PageHero } from "@/components/sections/page-hero";
-import { PageSkeleton } from "@/components/sections/page-skeleton";
 import { Section, SectionHeader } from "@/components/sections/section";
 import { buttonStyles } from "@/components/ui";
 import { industryHeroImages } from "@/config/images";
@@ -145,9 +143,7 @@ async function IndustryContent({ params }: Pick<PageProps<"/industries/[slug]">,
 export default function IndustryPage({ params }: PageProps<"/industries/[slug]">) {
   return (
     <main>
-      <Suspense fallback={<PageSkeleton />}>
-        <IndustryContent params={params} />
-      </Suspense>
+      <IndustryContent params={params} />
     </main>
   );
 }

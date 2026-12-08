@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { ContactForm, ContactFormFromQuery } from "@/components/contact/contact-form";
 import { ContactIcon } from "@/components/layout/footer-icons";
 import { FeatureIcon } from "@/components/icons/feature-icon";
+import { JsonLd, webPageJsonLd } from "@/components/sections/json-ld";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section } from "@/components/sections/section";
 import { pageHeroImages } from "@/config/images";
@@ -34,6 +35,7 @@ export default async function ContactPage() {
 
   return (
     <main>
+      <JsonLd data={webPageJsonLd("ContactPage", "/contact")} />
       <PageHero
         accent="Free Quote"
         breadcrumbs={[

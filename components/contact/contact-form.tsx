@@ -27,6 +27,12 @@ export function ContactForm({ defaultService = "", serviceOptions }: ContactForm
   useEffect(() => {
     openedAt.current = performance.now();
   }, []);
+  // Lets analytics (when enabled) count the enquiry; no form content is sent.
+  useEffect(() => {
+    if (state.status === "success") {
+      window.dispatchEvent(new CustomEvent("webseo:lead", { detail: { quote: Boolean(defaultService) } }));
+    }
+  }, [state.status, defaultService]);
   const options = defaultService && !serviceOptions.includes(defaultService)
     ? [defaultService, ...serviceOptions]
     : serviceOptions;

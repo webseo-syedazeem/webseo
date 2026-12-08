@@ -2,6 +2,7 @@ import { FinalCtaSection } from "@/components/home/final-cta-section";
 import { IndustriesSection } from "@/components/home/industries-section";
 import { ProcessSection } from "@/components/home/process-section";
 import { ServiceShowcase, TechStack } from "@/components/sections/blocks";
+import { JsonLd, webPageJsonLd } from "@/components/sections/json-ld";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section, SectionHeader } from "@/components/sections/section";
 import { pageHeroImages } from "@/config/images";
@@ -15,6 +16,7 @@ export function generateMetadata() {
 export default function ServicesPage() {
   return (
     <main>
+      <JsonLd data={webPageJsonLd("CollectionPage", "/services")} />
       <PageHero
         accent="Services"
         breadcrumbs={[

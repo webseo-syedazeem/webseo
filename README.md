@@ -58,3 +58,17 @@ Changes in the dashboard go live immediately. The public pages are cached and re
 ## Design system
 
 See `DESIGN-SYSTEM.md`. Colours, fonts, font sizes and spacing are tokens in `app/globals.css`.
+
+## Backups and restore
+
+- **Make a backup:** `npm run backup-db`. Every collection is written to `../db-backups/<database>-<date>/` as one `.jsonl` file per collection (Extended JSON, so ObjectIds, dates and uploaded images are kept), plus `_summary.json` with document counts and indexes. The folder is outside the repository and is never committed.
+- **When:** weekly, and before any change to the database, its users or the hosting setup. The backup holds contact-form messages, so keep it private: copy the folder to encrypted off-device storage (for example an encrypted archive in a private cloud drive) and keep at least the last four.
+- **Restore one collection:** `mongoimport --uri "<connection string>" --db webseo --collection posts --file posts.jsonl` (add `--drop` to replace the collection instead of adding to it). MongoDB Compass can import the same files. Restore into a test database first when in doubt.
+- **After a restore:** indexes are recreated by the website on the next sign-in; cached pages refresh when content is saved in the dashboard or on the next deployment.
+
+## Optional integrations (off until configured)
+
+- **Google Analytics 4:** save the Measurement ID in Admin → Site Settings. The Google script loads on public pages only, and only after a visitor accepts the consent prompt.
+- **Enquiry emails:** set `RESEND_API_KEY`, `LEAD_NOTIFY_TO` and `LEAD_NOTIFY_FROM` (see `.env.example`). Leads are always saved first; an email failure never affects the visitor.
+- **Custom domain:** set `NEXT_PUBLIC_SITE_URL` to the final address (for example `https://webseo.com.pk`) and redeploy. Canonical links, the sitemap, robots.txt, Open Graph and structured data all use it.
+- **Responsive images:** after adding or replacing a file in `public/images/home` or `public/images/pages`, run `npm run images` and commit the generated copies.

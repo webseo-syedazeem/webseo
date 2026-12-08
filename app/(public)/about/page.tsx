@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { FinalCtaSection } from "@/components/home/final-cta-section";
@@ -7,9 +6,10 @@ import { ProcessSection } from "@/components/home/process-section";
 import { WhyChooseSection } from "@/components/home/why-choose-section";
 import { ArrowIcon } from "@/components/icons/feature-icon";
 import { CheckList, FeatureGrid, sectionStyles } from "@/components/sections/blocks";
+import { JsonLd, webPageJsonLd } from "@/components/sections/json-ld";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section, SectionHeader } from "@/components/sections/section";
-import { buttonStyles } from "@/components/ui";
+import { ResponsiveImage, buttonStyles } from "@/components/ui";
 import { pageHeroImages, sectionImages } from "@/config/images";
 import { buildMetadata } from "@/lib/data/seo";
 
@@ -20,6 +20,7 @@ export function generateMetadata() {
 export default function AboutPage() {
   return (
     <main>
+      <JsonLd data={webPageJsonLd("AboutPage", "/about")} />
       <PageHero
         accent="WebSEO"
         breadcrumbs={[
@@ -39,12 +40,11 @@ export default function AboutPage() {
       <Section labelledBy="story-heading" tone="light">
         <div className={sectionStyles.split}>
           <div className={sectionStyles.splitMedia}>
-            <Image
+            <ResponsiveImage
               alt={sectionImages.aboutTeam.alt}
-              fill
               sizes="(max-width: 63.999rem) 100vw, 50vw"
               src={sectionImages.aboutTeam.src}
-              unoptimized
+              width={sectionImages.aboutTeam.width}
             />
           </div>
           <div className={sectionStyles.splitCopy}>

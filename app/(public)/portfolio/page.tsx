@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { FinalCtaSection } from "@/components/home/final-cta-section";
 import { ArrowIcon } from "@/components/icons/feature-icon";
+import { JsonLd, webPageJsonLd } from "@/components/sections/json-ld";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section, SectionHeader } from "@/components/sections/section";
 import { pageHeroImages } from "@/config/images";
@@ -20,6 +21,7 @@ export function generateMetadata() {
 export default function PortfolioPage() {
   return (
     <main>
+      <JsonLd data={webPageJsonLd("CollectionPage", "/portfolio")} />
       <PageHero
         accent="Work"
         breadcrumbs={[

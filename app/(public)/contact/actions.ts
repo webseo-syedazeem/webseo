@@ -2,7 +2,10 @@
 
 import { createHash } from "node:crypto";
 
+import { after } from "next/server";
+
 import { createLead } from "@/lib/data/leads";
+import { notifyNewLead } from "@/lib/notify";
 import { hitRateLimit } from "@/lib/rate-limit";
 import { getClientKey } from "@/lib/request";
 
@@ -90,6 +93,8 @@ export async function submitContactForm(
     if (duplicate.count > 1) return received;
 
     await createLead(lead);
+    // Sent after the reply, once per saved lead (duplicates stop above).
+    after(() => notifyNewLead(lead));
   } catch {
     return {
       status: "error",

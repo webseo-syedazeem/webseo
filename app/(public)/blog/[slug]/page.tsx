@@ -1,13 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 import styles from "@/components/blog/blog.module.css";
 import { PostCard } from "@/components/blog/post-card";
 import { ArrowIcon, FeatureIcon } from "@/components/icons/feature-icon";
 import { JsonLd, breadcrumbJsonLd } from "@/components/sections/json-ld";
-import { PageSkeleton } from "@/components/sections/page-skeleton";
 import { Section, SectionHeader } from "@/components/sections/section";
 import { buttonStyles, Container } from "@/components/ui";
 import { absoluteUrl, siteConfig } from "@/config/site";
@@ -132,7 +130,7 @@ async function Article({ params }: Pick<PageProps<"/blog/[slug]">, "params">) {
         <Container size="lg">
           {post.coverImage ? (
             <div className={styles.cover}>
-              <Image alt={post.coverAlt || post.title} fill priority sizes="(max-width: 75rem) 100vw, 72rem" src={post.coverImage} unoptimized />
+              <Image alt={post.coverAlt || post.title} fetchPriority="high" fill loading="eager" sizes="(max-width: 75rem) 100vw, 72rem" src={post.coverImage} unoptimized />
             </div>
           ) : null}
 
@@ -195,9 +193,7 @@ async function Article({ params }: Pick<PageProps<"/blog/[slug]">, "params">) {
 export default function BlogPostPage({ params }: PageProps<"/blog/[slug]">) {
   return (
     <main>
-      <Suspense fallback={<PageSkeleton />}>
-        <Article params={params} />
-      </Suspense>
+      <Article params={params} />
     </main>
   );
 }

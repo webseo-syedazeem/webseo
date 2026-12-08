@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 import { FinalCtaSection } from "@/components/home/final-cta-section";
 import { ProcessSection } from "@/components/home/process-section";
@@ -8,7 +7,6 @@ import { ArrowIcon } from "@/components/icons/feature-icon";
 import { OfferGrid, PricingGrid, ProjectShowcase, TechStack } from "@/components/sections/blocks";
 import { JsonLd, serviceJsonLd } from "@/components/sections/json-ld";
 import { PageHero } from "@/components/sections/page-hero";
-import { PageSkeleton } from "@/components/sections/page-skeleton";
 import { Section, SectionHeader } from "@/components/sections/section";
 import { buttonStyles } from "@/components/ui";
 import { serviceHeroImages } from "@/config/images";
@@ -123,9 +121,7 @@ async function ServiceContent({ params }: Pick<PageProps<"/services/[slug]">, "p
 export default function ServicePage({ params }: PageProps<"/services/[slug]">) {
   return (
     <main>
-      <Suspense fallback={<PageSkeleton />}>
-        <ServiceContent params={params} />
-      </Suspense>
+      <ServiceContent params={params} />
     </main>
   );
 }

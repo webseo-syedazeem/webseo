@@ -3,11 +3,14 @@
  * one place — to change a page's image, replace the file in
  * public/images/pages (same name) or update the entry here.
  */
-export type PageImage = { src: string; alt: string };
+export type PageImage = { src: string; alt: string; width: number };
 
 const page = (name: string, alt: string): PageImage => ({
   src: `/images/pages/${name}.webp`,
   alt,
+  // Every file in public/images/pages is 1500px wide; smaller copies are
+  // made by `npm run images` (see components/ui/responsive-image.tsx).
+  width: 1500,
 });
 
 /** Hero images for the main pages. */

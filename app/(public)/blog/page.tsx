@@ -4,6 +4,7 @@ import styles from "@/components/blog/blog.module.css";
 import { PostCard } from "@/components/blog/post-card";
 import { FinalCtaSection } from "@/components/home/final-cta-section";
 import { FeatureIcon } from "@/components/icons/feature-icon";
+import { JsonLd, webPageJsonLd } from "@/components/sections/json-ld";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section, SectionHeader } from "@/components/sections/section";
 import { pageHeroImages } from "@/config/images";
@@ -41,6 +42,7 @@ async function PostList() {
 export default function BlogPage() {
   return (
     <main>
+      <JsonLd data={webPageJsonLd("Blog", "/blog")} />
       <PageHero
         accent="Blog"
         breadcrumbs={[

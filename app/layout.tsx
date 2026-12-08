@@ -19,6 +19,9 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  // Used only for code in blog posts and the dashboard, so it is fetched
+  // when a page actually shows code instead of being preloaded everywhere.
+  preload: false,
 });
 
 export const viewport: Viewport = {

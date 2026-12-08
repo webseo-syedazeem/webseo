@@ -1,3 +1,4 @@
+import { getSeoPage } from "@/config/pages";
 import { absoluteUrl, siteConfig } from "@/config/site";
 
 type JsonLdProps = {
@@ -44,6 +45,31 @@ export function organizationJsonLd(input: {
     ...(input.email ? { email: input.email } : {}),
     ...(input.phone ? { telephone: input.phone } : {}),
     ...(input.sameAs && input.sameAs.length > 0 ? { sameAs: input.sameAs } : {}),
+  };
+}
+
+export function websiteJsonLd(input: { name: string; description: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: input.name,
+    url: siteConfig.url,
+    description: input.description,
+    inLanguage: "en",
+    publisher: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+  };
+}
+
+/** Describes one of the main pages, using its title and description from config/pages.ts. */
+export function webPageJsonLd(type: "WebPage" | "AboutPage" | "ContactPage" | "Blog" | "CollectionPage", path: string) {
+  const page = getSeoPage(path);
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    ...(page ? { name: page.title, description: page.description } : {}),
+    url: absoluteUrl(path),
+    inLanguage: "en",
+    isPartOf: { "@type": "WebSite", name: siteConfig.name, url: siteConfig.url },
   };
 }
 

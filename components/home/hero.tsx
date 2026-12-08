@@ -1,7 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 
-import { buttonStyles, Container } from "@/components/ui";
+import { buttonStyles, Container, ResponsiveImage } from "@/components/ui";
 import { homeHero } from "@/config/home";
 
 import { ArrowRightIcon, TrustIcon } from "./hero-icons";
@@ -46,14 +45,13 @@ export function Hero() {
 
           <div className={styles.visual}>
             <div className={styles.imageFrame}>
-              <Image
+              <ResponsiveImage
                 alt="Software development team collaborating on code and product design"
                 className={styles.image}
-                fill
                 priority
                 sizes="(max-width: 63.999rem) 100vw, 58vw"
                 src="/images/home/hero-team.webp"
-                unoptimized
+                width={1774}
               />
             </div>
           </div>

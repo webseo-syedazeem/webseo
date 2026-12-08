@@ -16,7 +16,7 @@ export function PostCard({ post, priority = false }: { post: Post; priority?: bo
             <Image
               alt={post.coverAlt || post.title}
               fill
-              priority={priority}
+              loading={priority ? "eager" : "lazy"}
               sizes="(max-width: 47.999rem) 100vw, (max-width: 63.999rem) 50vw, 33vw"
               src={post.coverImage}
               unoptimized

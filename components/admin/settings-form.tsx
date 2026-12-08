@@ -33,6 +33,7 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
     defaultOgImage: settings.defaultOgImage,
     googleVerification: settings.googleVerification,
     bingVerification: settings.bingVerification,
+    gaMeasurementId: settings.gaMeasurementId,
     phone: settings.phone,
     email: settings.email,
     address: settings.address,
@@ -104,6 +105,11 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
             <label className="field">
               <span className="field-label">Bing Webmaster code</span>
               <input className="input" placeholder="content value of the msvalidate.01 tag" {...bind("bingVerification")} />
+            </label>
+            <label className="field">
+              <span className="field-label">Google Analytics 4 Measurement ID</span>
+              <input className="input" placeholder="G-XXXXXXXXXX" {...bind("gaMeasurementId")} />
+              <span className="field-hint">Leave empty to keep analytics off. Visitors are asked for consent before it loads.</span>
             </label>
           </div>
           <p className="field-hint">
