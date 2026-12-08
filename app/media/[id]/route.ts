@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 
-import { getMediaFile, mediaTag } from "@/lib/data/media";
+import { getMediaFile, isMediaId, mediaTag } from "@/lib/data/media";
 
 /** Lets the route build before any image has been uploaded. */
 export function generateStaticParams() {
@@ -8,33 +8,36 @@ export function generateStaticParams() {
 }
 
 /**
- * Reads an image once and keeps the result cached under its own tag.
- * Deleting the image in the dashboard clears that tag, so the next request
- * gets a 404 instead of a stale copy.
+ * Reads an image once and keeps the result cached under its own tag, so the
+ * response can be served by the CDN without running this code or touching the
+ * database. Deleting the image in the dashboard clears that tag: the next
+ * request gets a 404 instead of a stale copy.
+ *
+ * A database error is thrown, not cached, so an outage is never remembered
+ * as "this image does not exist".
  */
 async function loadMedia(idPromise: Promise<string>) {
   "use cache";
   const id = await idPromise;
   cacheTag(mediaTag(id));
 
-  const file = await getMediaFile(id).catch(() => null);
+  const file = isMediaId(id) ? await getMediaFile(id) : null;
   if (!file) {
     // A missing image is re-checked soon.
     cacheLife("minutes");
     return null;
   }
 
-  // Deleting an image clears this entry straight away. The one-day refresh is
-  // a safety net: even if a purge were ever missed, a deleted image could not
-  // be served for longer than that.
-  cacheLife("days");
+  // An uploaded image never changes; it is only ever deleted (see the tag).
+  cacheLife("max");
   return {
     contentType: file.contentType,
+    // Cached values must be serializable, so the bytes travel as base64.
     data: Buffer.from(file.data.buffer).toString("base64"),
   };
 }
 
-/** Serves images uploaded from the dashboard (stored in MongoDB). */
+/** Serves images uploaded from the dashboard (stored in MongoDB). Public: no sign-in. */
 export async function GET(_request: Request, { params }: RouteContext<"/media/[id]">) {
   const file = await loadMedia(params.then((value) => value.id));
 
@@ -47,9 +50,8 @@ export async function GET(_request: Request, { params }: RouteContext<"/media/[i
     headers: {
       "Content-Type": file.contentType,
       "Content-Length": String(body.byteLength),
+      "Content-Disposition": "inline",
       "X-Content-Type-Options": "nosniff",
-      // Uploaded files are data, never documents.
-      "Content-Security-Policy": "default-src 'none'; sandbox",
     },
   });
 }

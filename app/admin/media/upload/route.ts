@@ -1,7 +1,7 @@
 import { getAdminSession } from "@/lib/auth";
 import { logActivity } from "@/lib/data/activity";
 import { mediaUrl, saveMedia } from "@/lib/data/media";
-import { detectImageType, maxImageBytes, maxUploadRequestBytes } from "@/lib/media-types";
+import { cleanFileName, detectImageType, maxImageBytes, maxUploadRequestBytes } from "@/lib/media-types";
 import { isSameOrigin } from "@/lib/request";
 
 export type UploadResult = { status: "success" | "error"; message: string; url?: string };
@@ -55,7 +55,7 @@ export async function POST(request: Request) {
 
   try {
     const id = await saveMedia(bytes, file.name, contentType);
-    await logActivity("media.uploaded", { actor: session.email, target: mediaUrl(id), detail: contentType });
+    await logActivity("media.uploaded", { actor: session.email, target: mediaUrl(id), detail: `${cleanFileName(file.name)} (${contentType})` });
     return reply(200, { status: "success", message: "Image uploaded.", url: mediaUrl(id) });
   } catch {
     return reply(500, { status: "error", message: "Upload failed. Check the database connection." });

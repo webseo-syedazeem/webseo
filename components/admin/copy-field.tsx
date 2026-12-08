@@ -3,28 +3,37 @@
 import { useState } from "react";
 
 import { FeatureIcon } from "@/components/icons/feature-icon";
+import { Button } from "@/components/ui";
 
-import styles from "./admin.module.css";
+import { useMediaUrl } from "./media-url";
 
-export function CopyField({ value }: { value: string }) {
-  const [copied, setCopied] = useState(false);
+/** Read-only field with the complete image URL and a Copy URL button. */
+export function CopyField({ value, label = "Image URL" }: { value: string; label?: string }) {
+  const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
+  const url = useMediaUrl(value);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(url);
+      setState("copied");
+      setTimeout(() => setState("idle"), 2000);
+    } catch {
+      setState("failed");
+    }
+  }
 
   return (
     <>
-      <input aria-label="Image URL" className="input" onFocus={(event) => event.target.select()} readOnly value={value} />
-      <button
-        aria-label={copied ? "Copied" : "Copy URL"}
-        className={styles.iconButton}
-        onClick={async () => {
-          await navigator.clipboard.writeText(value);
-          setCopied(true);
-          setTimeout(() => setCopied(false), 1500);
-        }}
-        title={copied ? "Copied!" : "Copy URL"}
-        type="button"
-      >
-        <FeatureIcon name={copied ? "check" : "copy"} />
-      </button>
+      <input aria-label={label} className="input" onFocus={(event) => event.target.select()} readOnly value={url} />
+      <Button onClick={copy} size="sm" variant="outline">
+        <FeatureIcon name={state === "copied" ? "check" : "copy"} />
+        <span aria-live="polite">{state === "copied" ? "Copied" : "Copy URL"}</span>
+      </Button>
+      {state === "failed" ? (
+        <span className="field-error" role="alert">
+          Could not copy. Select the URL and copy it manually.
+        </span>
+      ) : null}
     </>
   );
 }

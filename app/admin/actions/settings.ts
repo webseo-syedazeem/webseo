@@ -4,6 +4,7 @@ import { updateTag } from "next/cache";
 
 import { requireAdmin } from "@/lib/auth";
 import { logActivity } from "@/lib/data/activity";
+import { getSiteOrigins, toStoredMediaUrls } from "@/lib/media-url";
 import { saveSettings, SETTINGS_TAG, socialPlatforms, type SiteSettings } from "@/lib/data/settings";
 
 export type SettingsFormState = { status: "idle" | "success" | "error"; message: string };
@@ -36,7 +37,7 @@ export async function updateSettings(
       .split(",")
       .map((keyword) => keyword.trim())
       .filter(Boolean),
-    defaultOgImage: text(formData, "defaultOgImage"),
+    defaultOgImage: toStoredMediaUrls(text(formData, "defaultOgImage"), await getSiteOrigins()),
     googleVerification: text(formData, "googleVerification", 200),
     bingVerification: text(formData, "bingVerification", 200),
     phone: text(formData, "phone", 40),

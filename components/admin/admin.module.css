@@ -651,7 +651,7 @@
 /* --------------------------------- Media -------------------------------- */
 .mediaGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
   gap: var(--space-4);
   margin: 0;
   padding: 0;
@@ -659,15 +659,32 @@
 }
 
 .mediaItem {
+  display: grid;
+  min-width: 0;
+  align-content: start;
   overflow: hidden;
   border: 0.0625rem solid var(--border);
   border-radius: var(--radius-md);
   background: var(--white);
 }
 
+.mediaItem[aria-busy="true"] {
+  opacity: 0.6;
+}
+
+.mediaThumbLink {
+  display: block;
+}
+
+.mediaThumbLink:focus-visible {
+  outline: 0.125rem solid var(--brand-500);
+  outline-offset: -0.125rem;
+}
+
 .mediaThumb {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
   background: var(--ink-100);
   object-fit: cover;
@@ -675,6 +692,7 @@
 
 .mediaMeta {
   display: grid;
+  min-width: 0;
   gap: var(--space-2);
   padding: var(--space-3);
   font-size: var(--fs-xs);
@@ -682,24 +700,50 @@
 
 .mediaName {
   overflow: hidden;
+  font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.urlRow {
+/* URL field on its own line, the actions wrapping underneath it. */
+.mediaUrl {
   display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-2);
 }
 
-.urlRow input {
+.mediaUrl input {
+  min-width: 0;
   min-height: 2.25rem;
+  flex: 1 1 100%;
   padding: var(--space-1) var(--space-2);
   font-family: var(--font-code);
   font-size: var(--fs-xs);
 }
 
+.mediaUrl svg,
+.selectedDetails button svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.mediaUpload {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-4);
+}
+
+.uploadResult {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-3);
+}
+
 .dropzone {
+  position: relative;
   display: grid;
   justify-items: center;
   gap: var(--space-2);
@@ -710,12 +754,74 @@
   color: var(--muted);
   font-size: var(--fs-sm);
   text-align: center;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.dropzone:hover,
+.dropzoneActive {
+  border-color: var(--brand-500);
+}
+
+.dropzoneActive {
+  background: rgba(255, 113, 8, 0.08);
+}
+
+.dropzone:focus-within {
+  border-color: var(--brand-500);
+  outline: 0.125rem solid var(--brand-500);
+  outline-offset: 0.125rem;
+}
+
+.dropzoneDisabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.dropzone strong {
+  color: var(--foreground);
 }
 
 .dropzone svg {
   width: 2rem;
   height: 2rem;
   color: var(--brand-500);
+}
+
+.selectedMedia {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+
+.selectedPreview {
+  width: 15rem;
+  max-width: 100%;
+  height: auto;
+  max-height: 11.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--ink-100);
+  object-fit: contain;
+}
+
+.selectedDetails {
+  display: grid;
+  min-width: 0;
+  flex: 1 1 14rem;
+  justify-items: start;
+  gap: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+.selectedName {
+  font-size: var(--fs-sm);
 }
 
 /* --------------------------------- Login -------------------------------- */

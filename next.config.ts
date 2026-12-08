@@ -93,6 +93,12 @@ const nextConfig: NextConfig = {
           destination: missingPath,
         },
         {
+          // Uploaded images are addressed by a 24-character hex id. Anything
+          // else cannot be an image, so it never reaches the database.
+          source: "/media/:id((?![a-f0-9]{24}$)[^/]+)",
+          destination: missingPath,
+        },
+        {
           // Slugs are at most 90 characters long.
           source: "/blog/:slug([^/]{91,})",
           destination: missingPath,

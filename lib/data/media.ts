@@ -28,6 +28,15 @@ async function collection() {
   return db.collection<MediaDocument>("media");
 }
 
+/** Media ids are MongoDB ObjectIds written as 24 lowercase hex characters. */
+export function isMediaId(id: string) {
+  return /^[a-f0-9]{24}$/.test(id);
+}
+
+/**
+ * The address stored in posts and SEO fields. It is relative on purpose, so
+ * saved content keeps working when the site moves to another domain.
+ */
 export function mediaUrl(id: string) {
   return `/media/${id}`;
 }
@@ -45,7 +54,7 @@ export async function saveMedia(bytes: Buffer, name: string, contentType: ImageT
 }
 
 export async function getMediaFile(id: string) {
-  if (!ObjectId.isValid(id)) return null;
+  if (!isMediaId(id)) return null;
   return (await collection()).findOne({ _id: new ObjectId(id) });
 }
 
@@ -66,7 +75,15 @@ export async function listMedia(): Promise<MediaItem[]> {
   }));
 }
 
+/**
+ * Deletes one image in a single database call.
+ * Returns the file name of the deleted image, or null when there was none.
+ */
 export async function deleteMedia(id: string) {
-  if (!ObjectId.isValid(id)) return;
-  await (await collection()).deleteOne({ _id: new ObjectId(id) });
+  if (!isMediaId(id)) return null;
+  const deleted = await (await collection()).findOneAndDelete(
+    { _id: new ObjectId(id) },
+    { projection: { name: 1 } },
+  );
+  return deleted ? deleted.name : null;
 }

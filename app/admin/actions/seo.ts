@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { getSeoPage } from "@/config/pages";
 import { requireAdmin } from "@/lib/auth";
 import { logActivity } from "@/lib/data/activity";
+import { getSiteOrigins, toStoredMediaUrls } from "@/lib/media-url";
 import { deletePageSeoOverride, savePageSeoOverride, SEO_TAG } from "@/lib/data/seo";
 
 export type SeoFormState = { status: "idle" | "error"; message: string };
@@ -35,7 +36,7 @@ export async function savePageSeo(_previous: SeoFormState, formData: FormData): 
         .map((keyword) => keyword.trim())
         .filter(Boolean)
         .slice(0, 20),
-      ogImage: text(formData, "ogImage"),
+      ogImage: toStoredMediaUrls(text(formData, "ogImage"), await getSiteOrigins()),
       canonical,
       noIndex: formData.get("noIndex") === "on",
     });

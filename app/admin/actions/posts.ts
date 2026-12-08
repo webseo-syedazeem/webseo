@@ -15,6 +15,7 @@ import {
   type PostInput,
 } from "@/lib/data/posts";
 import { slugify } from "@/lib/markdown";
+import { getSiteOrigins, toStoredMediaUrls } from "@/lib/media-url";
 
 export type PostFormState = {
   status: "idle" | "error";
@@ -44,7 +45,8 @@ export async function savePost(_previous: PostFormState, formData: FormData): Pr
   const intent = text(formData, "intent", 20);
   const status = intent === "publish" ? "published" : intent === "draft" ? "draft" : text(formData, "status", 20) === "published" ? "published" : "draft";
   const publishedAtRaw = text(formData, "publishedAt", 40);
-  const content = String(formData.get("content") ?? "").slice(0, 200_000);
+  const siteOrigins = await getSiteOrigins();
+  const content = toStoredMediaUrls(String(formData.get("content") ?? "").slice(0, 200_000), siteOrigins);
 
   const errors: PostFormState["errors"] = {};
   if (title.length < 3) errors.title = "Title must be at least 3 characters.";
@@ -74,7 +76,7 @@ export async function savePost(_previous: PostFormState, formData: FormData): Pr
     slug,
     excerpt: text(formData, "excerpt", 400),
     content,
-    coverImage: text(formData, "coverImage", 500),
+    coverImage: toStoredMediaUrls(text(formData, "coverImage", 500), siteOrigins),
     coverAlt: text(formData, "coverAlt", 200),
     category: text(formData, "category", 80),
     tags: list(text(formData, "tags", 400)),
